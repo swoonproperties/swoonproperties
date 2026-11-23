@@ -103,7 +103,9 @@ const PROJECT_LISTINGS = [
     priceRange: "RM 688,000 – RM 2,565,000",
     tenure: "",
     completion: "2027",
-    photos: [],
+    photos: [
+      "assets/projects/times-square-2-1-skyline.jpg"
+    ],
     youtube: "",
     vrTour: "",
     mapLocation: "Berjaya Times Square, Kuala Lumpur",
