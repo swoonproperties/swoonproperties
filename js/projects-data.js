@@ -44,7 +44,8 @@
 //               (any normal YouTube link works: youtube.com/watch?v=...,
 //               youtu.be/..., or youtube.com/shorts/...)
 //   vrTour      link to a 360° virtual tour — shown inside the project page,
-//               with an "Open full screen" link. Leave "" if none
+//               with a "View full screen" button (visitors stay on this site).
+//               Leave "" if none
 //   mapLocation place name or address for a Google Map, e.g.
 //               "Merdeka 118, Kuala Lumpur". The map is ONLY shown when the
 //               project has no vrTour — the VR tour always takes its place.
@@ -107,7 +108,7 @@ const PROJECT_LISTINGS = [
       "assets/projects/times-square-2-1-skyline.jpg"
     ],
     youtube: "",
-    vrTour: "",
+    vrTour: "https://berjayaproperties.com/project/times-square-2/360",
     mapLocation: "Berjaya Times Square, Kuala Lumpur",
     advantages: [
       "Right next to Berjaya Times Square",
