@@ -39,7 +39,7 @@ function youtubeEmbed(url) {
 function galleryHtml(item, video) {
   const photos = (item.photos || []).filter(Boolean);
   const slides = photos.map((src, i) =>
-    `<div class="gallery-slide"><img src="${esc(src)}" alt="${esc(item.name)} — photo ${i + 1}" ${i ? 'loading="lazy"' : ''}></div>`);
+    `<div class="gallery-slide"><img class="gallery-bg" src="${esc(src)}" alt="" aria-hidden="true" ${i ? 'loading="lazy"' : ''}><img class="gallery-img" src="${esc(src)}" alt="${esc(item.name)} — photo ${i + 1}" ${i ? 'loading="lazy"' : ''}></div>`);
   slides.push(video
     ? `<div class="gallery-slide is-video"><iframe src="${video}" title="YouTube video — ${esc(item.name)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`
     : `<div class="gallery-slide is-video project-video-soon"><div><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19 15l14 9-14 9z" fill="currentColor"/></svg><p class="soon-title">YouTube video coming soon</p><p class="soon-sub">Stay tuned — or get the full details now on WhatsApp.</p></div></div>`);
@@ -120,7 +120,7 @@ function renderProjectDetail() {
     return;
   }
   document.title = item.name + ' — Swoon Properties';
-  const typeLabel = item.type === 'landed' ? 'Landed' : 'Condo / Apartment';
+  const typeLabel = item.propertyType || (item.type === 'landed' ? 'Landed' : 'Condo / Apartment');
   document.getElementById('project-eyebrow').textContent = item.tag + ' · ' + typeLabel;
   document.getElementById('project-name').textContent = item.name;
   document.getElementById('project-loc').textContent = item.location;
@@ -162,10 +162,12 @@ function renderListingGrids() {
   if (typeof PROJECT_LISTINGS === 'undefined') return;
 
   function cardHtml(item) {
-    const typeLabel = item.type === 'landed' ? 'Landed' : 'Condo / Apartment';
+    const typeLabel = esc(item.propertyType || (item.type === 'landed' ? 'Landed' : 'Condo / Apartment'));
+    const yt = youtubeEmbed(item.youtube).split('/embed/')[1];
+    const cover = (item.photos || [])[0] || (yt ? `https://i.ytimg.com/vi/${yt}/hqdefault.jpg` : '');
     return `
       <a class="listing-card" data-type="${esc(item.type)}" href="project.html?id=${encodeURIComponent(item.id)}">
-        <div class="listing-photo"${(item.photos || [])[0] ? ` style="background-image:url('${esc(item.photos[0])}')"` : ''}><span class="listing-tag">${esc(item.tag)}</span></div>
+        <div class="listing-photo"${cover ? ` style="background-image:url('${esc(cover)}'),linear-gradient(135deg,var(--parchment-dim),var(--line))"` : ''}><span class="listing-tag">${esc(item.tag)}</span></div>
         <div class="listing-body">
           <div class="listing-type">${typeLabel}</div>
           <div class="listing-name">${esc(item.name)}</div>

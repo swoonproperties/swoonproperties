@@ -17,6 +17,8 @@
 //   tag         "New Project" or "Early Bird" — small badge on the card
 //   type        "landed" or "condo" — used by the filter buttons
 //               (must be exactly one of these two words)
+//   propertyType  shown above the name, e.g. "Double-Storey Terrace" or
+//               "Office Suite & Residences" — leave "" to show Landed / Condo
 //   location    e.g. "Rawang, Selangor"
 //   layouts     bedrooms & bathrooms — one line per layout, each in "quotes"
 //               and separated by commas, e.g.
@@ -31,92 +33,47 @@
 //               list them here, e.g.
 //               ["assets/projects/rawang-1.jpg", "assets/projects/rawang-2.jpg"]
 //               Leave [] if you have no pictures yet.
-//   youtube     the YouTube video link — the last slide of the slider — leave "" if none (the page then
-//               shows "YouTube video coming soon")
+//   youtube     the YouTube video link — the last slide of the slider.
+//               Leave "" if none (the page then shows "YouTube video coming
+//               soon"). With no photos, the video's cover picture is used on
+//               the project card.
 //               (any normal YouTube link works: youtube.com/watch?v=...,
 //               youtu.be/..., or youtube.com/shorts/...)
 //   advantages  list of selling points, each in "quotes" and separated
 //               by commas
 //   featured    true to also show this listing in the homepage preview
 //
-// The four projects below are SAMPLES — replace them with your real ones.
 // ---------------------------------------------------------------------------
 
 const PROJECT_LISTINGS = [
   {
-    id: "rawang-terrace",
-    name: "Sample Double-Storey Terrace",
-    tag: "New Project",
-    type: "landed",
-    location: "Rawang, Selangor",
-    layouts: ["Type A: 3 bed, 2 bath", "Type B: 4 bed, 3 bath"],
-    buildUp: "980 – 1,200 sqft",
-    landArea: "20' x 70'",
-    priceRange: "RM 420,000 – RM 520,000",
-    photos: [],
-    youtube: "",
-    advantages: [
-      "Freehold, gated and guarded community",
-      "5 minutes to Rawang town and KTM station",
-      "Near schools, clinics and shops"
-    ],
-    featured: true
-  },
-  {
-    id: "sungai-buloh-apartment",
-    name: "Sample Serviced Apartment",
+    id: "maba-suitez",
+    name: "MABA Suitez by Exsim",
     tag: "New Project",
     type: "condo",
-    location: "Sungai Buloh, Selangor",
-    layouts: ["Type A: 2 bed, 2 bath", "Type B: 3 bed, 2 bath"],
-    buildUp: "750 – 900 sqft",
+    propertyType: "Office Suite & Residences",
+    location: "Merdeka 118 Precinct, Kuala Lumpur",
+    layouts: [
+      "Type A: Studio",
+      "Type B: 1+1 bed, 1 bath",
+      "Type C: 1 room, 2 baths (dual key)"
+    ],
+    buildUp: "323 / 484 / 657 sqft",
     landArea: "",
-    priceRange: "RM 380,000 – RM 450,000",
-    photos: [],
-    youtube: "",
+    priceRange: "RM 699k – RM 1.9 mil",
+    photos: [
+      "assets/projects/maba-1-exterior.jpg",
+      "assets/projects/maba-2-sky-garden.jpg",
+      "assets/projects/maba-3-pool.jpg",
+      "assets/projects/maba-4-lounge.jpg",
+      "assets/projects/maba-5-pool-deck.jpg"
+    ],
+    youtube: "https://www.youtube.com/watch?v=Si2LbaTWpZ8",
     advantages: [
-      "Walking distance to MRT station",
-      "Full facilities: pool, gym and co-working space",
-      "Easy access to major highways"
+      "Right across Merdeka 118, the 2nd tallest building in the world",
+      "160m from Merdeka 118 MRT station",
+      "Within 3km of KLCC, KL Tower, TRX and Pavilion Kuala Lumpur"
     ],
     featured: true
-  },
-  {
-    id: "kundang-semi-d",
-    name: "Sample Semi-Detached",
-    tag: "New Project",
-    type: "landed",
-    location: "Kundang, Selangor",
-    layouts: ["4 bed, 3 bath"],
-    buildUp: "1,800 – 2,100 sqft",
-    landArea: "40' x 80'",
-    priceRange: "RM 650,000 – RM 780,000",
-    photos: [],
-    youtube: "",
-    advantages: [
-      "Freehold with spacious land",
-      "Quiet, green neighbourhood near Kundang Lakes",
-      "Guarded community"
-    ],
-    featured: true
-  },
-  {
-    id: "batu-caves-condo",
-    name: "Sample Condominium",
-    tag: "Early Bird",
-    type: "condo",
-    location: "Batu Caves, Selangor",
-    layouts: ["3 bed, 2 bath"],
-    buildUp: "900 – 1,050 sqft",
-    landArea: "",
-    priceRange: "RM 350,000 – RM 420,000",
-    photos: [],
-    youtube: "",
-    advantages: [
-      "Early-bird pricing for first buyers",
-      "Close to Batu Caves KTM and shopping malls",
-      "2 car parks per unit"
-    ],
-    featured: false
   }
 ];
