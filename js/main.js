@@ -127,6 +127,7 @@ function renderProjectDetail() {
 
   const facts = [
     ['Price range', item.priceRange],
+    ['Tenure', item.tenure],
     ['Build-up', item.buildUp],
     ['Land area', item.landArea]
   ].filter(f => f[1] !== '' && f[1] != null);

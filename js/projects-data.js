@@ -27,6 +27,8 @@
 //   buildUp     built-up area, e.g. "980 – 1,200 sqft"
 //   landArea    land area, e.g. "20' x 70'" — leave "" for condos
 //   priceRange  e.g. "RM 420,000 – RM 520,000" — leave "" to hide it
+//   tenure      "Freehold" or "Leasehold" (e.g. "Leasehold, 99 years") —
+//               leave "" to hide it
 //   photos      property pictures, shown as a slider on the project page
 //               (the first one is also the picture on the project card).
 //               Upload the pictures into the assets/projects folder, then
@@ -60,7 +62,8 @@ const PROJECT_LISTINGS = [
     ],
     buildUp: "323 / 484 / 657 sqft",
     landArea: "",
-    priceRange: "RM 699k – RM 1.9 mil",
+    priceRange: "RM 699,000 – RM 1,546,200",
+    tenure: "Leasehold",
     photos: [
       "assets/projects/maba-1-exterior.jpg",
       "assets/projects/maba-2-sky-garden.jpg",
@@ -72,7 +75,7 @@ const PROJECT_LISTINGS = [
     advantages: [
       "Right across Merdeka 118, the 2nd tallest building in the world",
       "160m from Merdeka 118 MRT station",
-      "Within 3km of KLCC, KL Tower, TRX and Pavilion Kuala Lumpur"
+      "Within 3km of KL City Centre, KL Tower, TRX and Pavilion Kuala Lumpur"
     ],
     featured: true
   }
