@@ -28,15 +28,17 @@ function renderListingGrids() {
   if (typeof PROJECT_LISTINGS === 'undefined') return;
 
   function cardHtml(item) {
+    const typeLabel = item.type === 'landed' ? 'Landed' : 'Condo / Apartment';
     return `
       <div class="listing-card" data-type="${item.type}">
         <div class="listing-photo"><span class="listing-tag">${item.tag}</span></div>
         <div class="listing-body">
-          <div class="listing-price">${item.price}</div>
+          <div class="listing-type">${typeLabel}</div>
           <div class="listing-loc">${item.location}</div>
           <div class="listing-specs">
             <span><b>${item.beds}</b> bed</span><span><b>${item.baths}</b> bath</span><span><b>${item.sqft}</b> sqft</span>
           </div>
+          <button type="button" class="btn btn-primary listing-cta" data-project="${item.location.replace(/"/g, '&quot;')}">Get Full Details</button>
         </div>
       </div>`;
   }
@@ -227,27 +229,64 @@ function initContactForm() {
   start();
 })();
 
-// ---------- New Project page: contact pop-up before viewing ----------
-// Visitors must leave their name, phone, a few quick answers and consent before the listings
-// are shown. Once submitted, the browser remembers it so they aren't asked
-// again on later visits.
+// ---------- New Project page: "Get Full Details" pop-up ----------
+// The listings are teasers only. When a client clicks "Get Full Details" on a
+// project, this pop-up collects their contact so the full details can be sent
+// to them on WhatsApp. Their answers are remembered in their own browser so
+// the form is pre-filled if they ask about another project.
 function initProjectGate() {
   const gate = document.getElementById('project-gate');
   if (!gate) return;
-  const KEY = 'swoonProjectAccess';
-  try { if (localStorage.getItem(KEY)) return; } catch (e) {}
-
-  document.body.classList.add('gated');
-  gate.hidden = false;
+  const KEY = 'swoonLeadAnswers';
   const form = gate.querySelector('form');
   const status = gate.querySelector('.gate-status');
   const btn = form.querySelector('.gate-submit');
-  setTimeout(() => { const f = gate.querySelector('input:not([type=hidden])'); if (f) f.focus(); }, 50);
+  const thanks = gate.querySelector('.gate-thanks');
+  const projectInput = form.querySelector('input[name=project]');
+  const projectLabel = gate.querySelector('.gate-project');
+  let lastFocus = null;
 
-  gate.querySelector('.gate-close').addEventListener('click', () => {
+  function prefill() {
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+    if (!saved) return;
+    Object.keys(saved).forEach(name => {
+      const els = form.querySelectorAll(`[name="${name}"]`);
+      els.forEach(el => {
+        if (el.type === 'radio') el.checked = el.value === saved[name];
+        else el.value = saved[name];
+      });
+    });
+  }
+
+  function open(project) {
+    lastFocus = document.activeElement;
+    projectInput.value = project;
+    projectLabel.textContent = project;
+    gate.classList.remove('is-done');
+    form.hidden = false;
+    thanks.hidden = true;
+    status.textContent = '';
+    btn.disabled = false;
+    prefill();
+    gate.hidden = false;
+    document.body.classList.add('gate-open');
+    setTimeout(() => { const f = form.querySelector('input:not([type=hidden])'); if (f) f.focus(); }, 50);
+  }
+
+  function close() {
     gate.hidden = true;
-    document.body.classList.remove('gated');
+    document.body.classList.remove('gate-open');
+    if (lastFocus) lastFocus.focus();
+  }
+
+  document.addEventListener('click', (e) => {
+    const cta = e.target.closest('.listing-cta');
+    if (cta) open(cta.dataset.project);
   });
+  gate.querySelectorAll('.gate-close').forEach(b => b.addEventListener('click', close));
+  gate.addEventListener('click', (e) => { if (e.target === gate) close(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !gate.hidden) close(); });
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -255,14 +294,18 @@ function initProjectGate() {
     status.textContent = 'Sending…';
     status.style.color = 'var(--text-soft)';
     try {
-      const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } });
+      const data = new FormData(form);
+      const res = await fetch(form.action, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } });
       if (!res.ok) throw new Error('failed');
-      try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
+      try {
+        const keep = {};
+        ['name', 'phone', 'bought_home_before', 'knows_loan_eligibility', 'preferred_contact_time'].forEach(k => { if (data.get(k)) keep[k] = data.get(k); });
+        localStorage.setItem(KEY, JSON.stringify(keep));
+      } catch (e) {}
+      gate.classList.add('is-done');
       form.hidden = true;
-      gate.querySelectorAll('.gate-lead, #gate-title, .gate-box > .eyebrow, .gate-back').forEach(el => el.hidden = true);
-      const thanks = gate.querySelector('.gate-thanks');
       thanks.hidden = false;
-      thanks.querySelector('.gate-close').focus();
+      thanks.querySelector('button').focus();
     } catch (err) {
       status.textContent = 'Something went wrong — please try again, or WhatsApp me at +6012 925 1368.';
       status.style.color = '#A9793C';

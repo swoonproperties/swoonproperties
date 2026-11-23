@@ -5,11 +5,14 @@
 // preview and the New Project listings page read from this same list, so
 // you only ever need to make a change here.
 //
+// IMPORTANT: everything in this file is public — anyone can open it in a
+// browser. Only put teaser information here. Keep prices, floor plans and
+// showroom videos off the website and send them to clients on WhatsApp.
+//
 // Fields:
 //   tag       "New Project" or "Early Bird" — shown as a small badge on the card
 //   type      "landed" or "condo" — used by the filter buttons on the New
 //             Project page (must be exactly one of these two words)
-//   price     e.g. "From RM 420,000"
 //   location  e.g. "Rawang, Selangor — Double-storey terrace, Phase 2"
 //   beds      number of bedrooms
 //   baths     number of bathrooms
@@ -22,7 +25,6 @@ const PROJECT_LISTINGS = [
   {
     tag: "New Project",
     type: "landed",
-    price: "From RM 420,000",
     location: "Rawang, Selangor — Double-storey terrace, Phase 2",
     beds: 3,
     baths: 2,
@@ -32,7 +34,6 @@ const PROJECT_LISTINGS = [
   {
     tag: "New Project",
     type: "condo",
-    price: "From RM 380,000",
     location: "Sungai Buloh, Selangor — Serviced apartment",
     beds: 2,
     baths: 2,
@@ -42,7 +43,6 @@ const PROJECT_LISTINGS = [
   {
     tag: "New Project",
     type: "landed",
-    price: "From RM 650,000",
     location: "Kundang, Selangor — Semi-detached, freehold",
     beds: 4,
     baths: 3,
@@ -52,7 +52,6 @@ const PROJECT_LISTINGS = [
   {
     tag: "Early Bird",
     type: "condo",
-    price: "From RM 350,000",
     location: "Batu Caves, Selangor — Condominium",
     beds: 3,
     baths: 2,

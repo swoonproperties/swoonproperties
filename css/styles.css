@@ -299,11 +299,10 @@ footer ul li{margin-bottom:9px;}
 /* =========================
    NEW PROJECT ACCESS POP-UP
    ========================= */
-body.gated{overflow:hidden;}
-body.gated main, body.gated section, body.gated footer{filter:blur(6px);pointer-events:none;user-select:none;}
+body.gate-open{overflow:hidden;}
 .gate{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(22,36,30,.72);overflow-y:auto;}
 .gate[hidden]{display:none;}
-.gate-box{background:var(--white);border-radius:6px;max-width:460px;width:100%;padding:32px 28px 24px;box-shadow:0 24px 60px rgba(0,0,0,.35);margin:auto;animation:gate-in .35s ease;}
+.gate-box{position:relative;background:var(--white);border-radius:6px;max-width:460px;width:100%;padding:32px 28px 24px;box-shadow:0 24px 60px rgba(0,0,0,.35);margin:auto;animation:gate-in .35s ease;}
 .gate-box h2{font-size:1.7rem;line-height:1.2;margin:6px 0 10px;}
 .gate-intro{color:var(--text-soft);margin-bottom:22px;font-size:.98rem;}
 .gate .field{margin-bottom:16px;}
@@ -336,3 +335,9 @@ body.gated main, body.gated section, body.gated footer{filter:blur(6px);pointer-
 .gate .field select{font-family:var(--body);}
 .gate-thanks a{color:var(--forest);font-weight:600;text-decoration:underline;}
 .gate-box [hidden]{display:none !important;}
+.gate-x{position:absolute;top:10px;right:12px;width:36px;height:36px;border:0;background:none;font-size:1.6rem;line-height:1;color:var(--text-soft);cursor:pointer;}
+.gate-x:hover{color:var(--ink);}
+.gate-project{padding-right:36px;}
+.listing-type{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--brass);margin-bottom:6px;}
+.listing-cta{width:100%;justify-content:center;margin-top:18px;}
+.gate.is-done .gate-head{display:none;}

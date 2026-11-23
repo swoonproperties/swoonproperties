@@ -6,7 +6,7 @@
 <title>New Project Listings — Swoon Properties</title>
 <meta name="description" content="Current new project listings from Swoon Properties, your property specialist.">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<link rel="stylesheet" href="css/styles.css?v=4">
+<link rel="stylesheet" href="css/styles.css?v=5">
 </head>
 <body>
 
@@ -68,12 +68,13 @@
 
 <div class="gate" id="project-gate" hidden>
   <div class="gate-box" role="dialog" aria-modal="true" aria-labelledby="gate-title">
-    <p class="eyebrow">New Project Listings</p>
-    <h2 id="gate-title">Unlock new project details</h2>
-    <p class="gate-intro gate-lead">Leave your contact and get instant access to every ongoing project in KL &amp; Selangor.</p>
+    <button type="button" class="gate-x gate-close" aria-label="Close">×</button>
+    <p class="eyebrow gate-project gate-head"></p>
+    <h2 id="gate-title" class="gate-head">Get full project details</h2>
+    <p class="gate-intro gate-head">Leave your contact and I'll WhatsApp you the full details of this project.</p>
     <form class="gate-form" action="https://formspree.io/f/mnpqlrln" method="POST">
-      <input type="hidden" name="_subject" value="New lead — New Project page access">
-      <input type="hidden" name="source" value="New Project page pop-up">
+      <input type="hidden" name="_subject" value="New lead — Project details request">
+      <input type="hidden" name="project" value="">
       <div class="field">
         <label for="gate-name">Full Name</label>
         <input type="text" id="gate-name" name="name" autocomplete="name" required>
@@ -107,16 +108,15 @@
         <input type="checkbox" name="consent" value="Agreed to Terms &amp; Conditions and to be contacted about new projects" required>
         <span>I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms &amp; Conditions</a> and allow Swoon Properties to contact me.</span>
       </label>
-      <button type="submit" class="btn btn-primary gate-submit">View Projects</button>
+      <button type="submit" class="btn btn-primary gate-submit">Send Me the Details</button>
       <p class="form-note gate-status" aria-live="polite"></p>
     </form>
     <div class="gate-thanks" hidden>
       <p class="eyebrow">Submitted</p>
       <h2>Thank you!</h2>
-      <p class="gate-intro">Enjoy viewing these projects. If you'd like to contact me immediately, reach me at <a href="https://wa.link/ijambc" target="_blank" rel="noopener">+6012 925 1368</a>.</p>
-      <button type="button" class="btn btn-primary gate-submit gate-close">Start Viewing Projects</button>
+      <p class="gate-intro">I'll WhatsApp you the full details of this project shortly. If you'd like to contact me immediately, reach me at <a href="https://wa.link/ijambc" target="_blank" rel="noopener">+6012 925 1368</a>.</p>
+      <button type="button" class="btn btn-primary gate-submit gate-close">Close</button>
     </div>
-    <a href="index.html" class="gate-back">← Back to Home</a>
   </div>
 </div>
 
@@ -157,7 +157,7 @@
     <a href="terms.html">Terms &amp; Conditions</a>
   </div>
 </footer>
-<script src="js/projects-data.js?v=2"></script>
-<script src="js/main.js?v=6"></script>
+<script src="js/projects-data.js?v=3"></script>
+<script src="js/main.js?v=7"></script>
 </body>
 </html>
