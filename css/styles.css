@@ -295,3 +295,32 @@ footer ul li{margin-bottom:9px;}
 .hero-dot{width:8px;height:8px;padding:0;border:0;border-radius:4px;background:#4C6157;cursor:pointer;transition:width .3s ease,background .3s ease;}
 .hero-dot.is-active{width:24px;background:var(--brass-light);}
 @media (prefers-reduced-motion: reduce){.hero-slide,.hero-slide.is-active{transition:none;transform:none;}}
+
+/* =========================
+   NEW PROJECT ACCESS POP-UP
+   ========================= */
+body.gated{overflow:hidden;}
+body.gated main, body.gated section, body.gated footer{filter:blur(6px);pointer-events:none;user-select:none;}
+.gate{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(22,36,30,.72);overflow-y:auto;}
+.gate[hidden]{display:none;}
+.gate-box{background:var(--white);border-radius:6px;max-width:460px;width:100%;padding:32px 28px 24px;box-shadow:0 24px 60px rgba(0,0,0,.35);margin:auto;animation:gate-in .35s ease;}
+.gate-box h2{font-size:1.7rem;line-height:1.2;margin:6px 0 10px;}
+.gate-intro{color:var(--text-soft);margin-bottom:22px;font-size:.98rem;}
+.gate .field{margin-bottom:16px;}
+.gate .optional{text-transform:none;letter-spacing:0;}
+.gate-consent{display:flex;gap:10px;align-items:flex-start;font-size:.85rem;color:var(--text-soft);line-height:1.5;margin:4px 0 20px;cursor:pointer;}
+.gate-consent input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:var(--forest);}
+.gate-consent a{color:var(--forest);text-decoration:underline;}
+.gate-submit{width:100%;justify-content:center;}
+.gate-back{display:block;text-align:center;margin-top:14px;font-size:.85rem;color:var(--text-soft);}
+@keyframes gate-in{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
+@media (prefers-reduced-motion: reduce){.gate-box{animation:none;}}
+
+/* =========================
+   TERMS PAGE
+   ========================= */
+.legal{max-width:760px;}
+.legal h2{font-size:1.35rem;margin:36px 0 10px;}
+.legal p,.legal li{color:var(--text);line-height:1.7;margin-bottom:10px;}
+.legal ul{list-style:disc;padding-left:22px;margin-bottom:10px;}
+.legal .updated{font-family:var(--mono);font-size:.78rem;color:var(--text-soft);}
