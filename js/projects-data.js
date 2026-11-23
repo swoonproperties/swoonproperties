@@ -43,8 +43,10 @@
 //               youtu.be/..., or youtube.com/shorts/...)
 //   vrTour      link to a 360° virtual tour — shown inside the project page,
 //               with an "Open full screen" link. Leave "" if none
-//   mapLocation what to show on the Google map — a place name or address,
-//               e.g. "Merdeka 118, Kuala Lumpur". Leave "" to hide the map
+//   mapLocation place name or address for a Google Map, e.g.
+//               "Merdeka 118, Kuala Lumpur". The map is ONLY shown when the
+//               project has no vrTour — the VR tour always takes its place.
+//               Leave "" for no map.
 //   advantages  list of selling points, each in "quotes" and separated
 //               by commas
 //   featured    true to also show this listing in the homepage preview

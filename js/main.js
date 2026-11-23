@@ -140,7 +140,9 @@ function renderProjectDetail() {
   const video = youtubeEmbed(item.youtube);
   const adv = (item.advantages || []).filter(Boolean);
   const vr = /^https?:\/\//i.test(item.vrTour || '') ? item.vrTour : '';
-  const map = (item.mapLocation || '').trim();
+  // Rule: show the VR tour if the project has one; only if there is no VR
+  // tour, show the Google Map instead. Never both.
+  const map = vr ? '' : (item.mapLocation || '').trim();
 
   box.innerHTML = `
     <div class="project-layout">
