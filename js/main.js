@@ -196,3 +196,32 @@ function initContactForm() {
     }
   });
 }
+
+// Hero auto-sliding text
+(function(){
+  var slides=document.querySelectorAll('.hero-slide');
+  var dots=document.querySelectorAll('.hero-dot');
+  if(slides.length<2) return;
+  var current=0, timer=null, DELAY=6000;
+  function show(i){
+    if(i===current) return;
+    var prev=slides[current];
+    prev.classList.remove('is-active');
+    prev.classList.add('is-leaving');
+    prev.setAttribute('aria-hidden','true');
+    setTimeout(function(){prev.classList.remove('is-leaving');},650);
+    slides[i].classList.add('is-active');
+    slides[i].removeAttribute('aria-hidden');
+    dots.forEach(function(d,j){d.classList.toggle('is-active',j===i);d.setAttribute('aria-selected',j===i);});
+    current=i;
+  }
+  function start(){stop();timer=setInterval(function(){show((current+1)%slides.length);},DELAY);}
+  function stop(){if(timer){clearInterval(timer);timer=null;}}
+  dots.forEach(function(d,j){d.addEventListener('click',function(){show(j);start();});});
+  var box=document.querySelector('.hero-slides');
+  box.addEventListener('mouseenter',stop);
+  box.addEventListener('mouseleave',start);
+  box.addEventListener('focusin',stop);
+  box.addEventListener('focusout',start);
+  start();
+})();
