@@ -165,7 +165,7 @@ function renderProjectDetail() {
       <div class="pl-vr${vr && map ? ' has-two' : ''}">
         ${vr ? `<div>
           <h2 class="project-h">360° virtual tour</h2>
-          <div class="vr-frame"><iframe src="${esc(vr)}" title="360° virtual tour — ${esc(item.name)}" loading="lazy" allow="fullscreen; accelerometer; gyroscope; xr-spatial-tracking" allowfullscreen></iframe></div>
+          <div class="vr-frame"><iframe src="${esc(vr)}" title="360° virtual tour — ${esc(item.name)}" loading="lazy" sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-presentation" allow="fullscreen; accelerometer; gyroscope; xr-spatial-tracking" allowfullscreen referrerpolicy="no-referrer"></iframe></div>
           <p class="vr-note">Drag to look around. <button type="button" class="vr-link vr-fullscreen">View full screen <span aria-hidden="true">⤢</span></button></p>
         </div>` : ''}
         ${map ? `<div>
