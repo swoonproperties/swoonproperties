@@ -18,12 +18,15 @@
 //   type        "landed" or "condo" — used by the filter buttons
 //               (must be exactly one of these two words)
 //   location    e.g. "Rawang, Selangor"
-//   beds        number of bedrooms (or a range as text, e.g. "3 – 4")
-//   baths       number of bathrooms (or a range as text)
+//   layouts     bedrooms & bathrooms — one line per layout, each in "quotes"
+//               and separated by commas, e.g.
+//               ["Type A: 3 bed, 2 bath", "Type B: 4 bed, 3 bath"]
+//               (a project with one layout just has one line: ["3 bed, 2 bath"])
 //   buildUp     built-up area, e.g. "980 – 1,200 sqft"
 //   landArea    land area, e.g. "20' x 70'" — leave "" for condos
 //   priceRange  e.g. "RM 420,000 – RM 520,000" — leave "" to hide it
-//   youtube     the YouTube link to the showroom video — leave "" if none
+//   youtube     the YouTube video link — leave "" if none (the page then
+//               shows "YouTube video coming soon")
 //               (any normal YouTube link works: youtube.com/watch?v=...,
 //               youtu.be/..., or youtube.com/shorts/...)
 //   advantages  list of selling points, each in "quotes" and separated
@@ -40,8 +43,7 @@ const PROJECT_LISTINGS = [
     tag: "New Project",
     type: "landed",
     location: "Rawang, Selangor",
-    beds: 3,
-    baths: 2,
+    layouts: ["Type A: 3 bed, 2 bath", "Type B: 4 bed, 3 bath"],
     buildUp: "980 – 1,200 sqft",
     landArea: "20' x 70'",
     priceRange: "RM 420,000 – RM 520,000",
@@ -59,8 +61,7 @@ const PROJECT_LISTINGS = [
     tag: "New Project",
     type: "condo",
     location: "Sungai Buloh, Selangor",
-    beds: 2,
-    baths: 2,
+    layouts: ["Type A: 2 bed, 2 bath", "Type B: 3 bed, 2 bath"],
     buildUp: "750 – 900 sqft",
     landArea: "",
     priceRange: "RM 380,000 – RM 450,000",
@@ -78,8 +79,7 @@ const PROJECT_LISTINGS = [
     tag: "New Project",
     type: "landed",
     location: "Kundang, Selangor",
-    beds: 4,
-    baths: 3,
+    layouts: ["4 bed, 3 bath"],
     buildUp: "1,800 – 2,100 sqft",
     landArea: "40' x 80'",
     priceRange: "RM 650,000 – RM 780,000",
@@ -97,8 +97,7 @@ const PROJECT_LISTINGS = [
     tag: "Early Bird",
     type: "condo",
     location: "Batu Caves, Selangor",
-    beds: 3,
-    baths: 2,
+    layouts: ["3 bed, 2 bath"],
     buildUp: "900 – 1,050 sqft",
     landArea: "",
     priceRange: "RM 350,000 – RM 420,000",

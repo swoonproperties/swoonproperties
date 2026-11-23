@@ -53,23 +53,23 @@ function renderProjectDetail() {
   const facts = [
     ['Price range', item.priceRange],
     ['Build-up', item.buildUp],
-    ['Land area', item.landArea],
-    ['Bedrooms', item.beds],
-    ['Bathrooms', item.baths]
+    ['Land area', item.landArea]
   ].filter(f => f[1] !== '' && f[1] != null);
+  const layouts = (item.layouts || []).filter(Boolean);
 
   const video = youtubeEmbed(item.youtube);
   const adv = (item.advantages || []).filter(Boolean);
 
   box.innerHTML = `
     ${video
-      ? `<div class="project-video"><iframe src="${video}" title="Showroom video — ${esc(item.name)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`
-      : `<div class="project-video project-video-soon"><div><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19 15l14 9-14 9z" fill="currentColor"/></svg><p class="soon-title">Showroom video coming soon</p><p class="soon-sub">Stay tuned — or get the full details now on WhatsApp.</p></div></div>`}
+      ? `<div class="project-video"><iframe src="${video}" title="YouTube video — ${esc(item.name)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`
+      : `<div class="project-video project-video-soon"><div><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19 15l14 9-14 9z" fill="currentColor"/></svg><p class="soon-title">YouTube video coming soon</p><p class="soon-sub">Stay tuned — or get the full details now on WhatsApp.</p></div></div>`}
     <div class="project-grid">
       <div>
         <h2 class="project-h">Key details</h2>
         <dl class="project-facts">
           ${facts.map(f => `<div><dt>${f[0]}</dt><dd>${esc(f[1])}</dd></div>`).join('')}
+          ${layouts.length ? `<div class="fact-wide"><dt>Bedrooms &amp; bathrooms</dt><dd>${layouts.map(l => `<span class="layout-line">${esc(l)}</span>`).join('')}</dd></div>` : ''}
         </dl>
         ${adv.length ? `<h2 class="project-h">Why this property</h2><ul class="project-adv">${adv.map(a => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}
       </div>
@@ -97,7 +97,7 @@ function renderListingGrids() {
           <div class="listing-name">${esc(item.name)}</div>
           <div class="listing-loc">${esc(item.location)}</div>
           <div class="listing-specs">
-            <span><b>${esc(item.beds)}</b> bed</span><span><b>${esc(item.baths)}</b> bath</span><span><b>${esc(item.buildUp)}</b></span>
+            <span><b>${esc(item.buildUp)}</b></span>${(item.layouts || []).length > 1 ? `<span><b>${item.layouts.length}</b> layouts</span>` : (item.layouts || []).map(l => `<span>${esc(l)}</span>`).join('')}
           </div>
           <span class="btn btn-primary listing-cta">View Project</span>
         </div>
