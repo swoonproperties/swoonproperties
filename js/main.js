@@ -160,7 +160,7 @@ function renderProjectDetail() {
           <button type="button" class="btn btn-primary gate-open-btn" data-project="${esc(item.name)} (${esc(item.location)})">Get Full Details</button>
         </div>
       </aside>
-      ${adv.length ? `<div class="pl-why"><h2 class="project-h">Why this property</h2><ul class="project-adv">${adv.map(a => `<li>${esc(a)}</li>`).join('')}</ul></div>` : ''}
+      ${adv.length ? `<div class="pl-why"><h2 class="project-h">Property highlights</h2><ul class="project-adv">${adv.map(a => `<li>${esc(a)}</li>`).join('')}</ul></div>` : ''}
       ${vr || map ? `
       <div class="pl-vr${vr && map ? ' has-two' : ''}">
         ${vr ? `<div>
