@@ -14,12 +14,70 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   renderListingGrids();
+  renderProjectDetail();
   initCalculator();
   initListingFilters();
   initContactForm();
   initProjectGate();
   initHeroPhotoScroll();
 });
+
+// Escape text before putting it into the page.
+function esc(v) {
+  return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+// Turn any normal YouTube link into an embeddable video address.
+function youtubeEmbed(url) {
+  if (!url) return '';
+  const m = String(url).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/))([A-Za-z0-9_-]{11})/);
+  return m ? 'https://www.youtube-nocookie.com/embed/' + m[1] : '';
+}
+
+// ---------- Single project page (project.html?id=...) ----------
+function renderProjectDetail() {
+  const box = document.getElementById('project-detail');
+  if (!box || typeof PROJECT_LISTINGS === 'undefined') return;
+  const id = new URLSearchParams(location.search).get('id');
+  const item = PROJECT_LISTINGS.find(p => p.id === id);
+  if (!item) {
+    box.innerHTML = '<p class="lede">Sorry, this project could not be found.</p><a href="listings-project.html" class="btn btn-primary" style="margin-top:20px;">See All Projects</a>';
+    return;
+  }
+  document.title = item.name + ' — Swoon Properties';
+  const typeLabel = item.type === 'landed' ? 'Landed' : 'Condo / Apartment';
+  document.getElementById('project-eyebrow').textContent = item.tag + ' · ' + typeLabel;
+  document.getElementById('project-name').textContent = item.name;
+  document.getElementById('project-loc').textContent = item.location;
+
+  const facts = [
+    ['Price range', item.priceRange],
+    ['Build-up', item.buildUp],
+    ['Land area', item.landArea],
+    ['Bedrooms', item.beds],
+    ['Bathrooms', item.baths]
+  ].filter(f => f[1] !== '' && f[1] != null);
+
+  const video = youtubeEmbed(item.youtube);
+  const adv = (item.advantages || []).filter(Boolean);
+
+  box.innerHTML = `
+    ${video ? `<div class="project-video"><iframe src="${video}" title="Showroom video — ${esc(item.name)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>` : ''}
+    <div class="project-grid">
+      <div>
+        <h2 class="project-h">Key details</h2>
+        <dl class="project-facts">
+          ${facts.map(f => `<div><dt>${f[0]}</dt><dd>${esc(f[1])}</dd></div>`).join('')}
+        </dl>
+        ${adv.length ? `<h2 class="project-h">Why this property</h2><ul class="project-adv">${adv.map(a => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}
+      </div>
+      <aside class="project-cta-box">
+        <h3>Want the full details?</h3>
+        <p>Unit layouts, latest prices, promotions and booking details — I'll send them to you on WhatsApp.</p>
+        <button type="button" class="btn btn-primary gate-open-btn" data-project="${esc(item.name)} (${esc(item.location)})">Get Full Details</button>
+      </aside>
+    </div>`;
+}
 
 // ---------- New Project listing grids (homepage preview + full page) ----------
 // Both grids render from the shared PROJECT_LISTINGS array in
@@ -30,17 +88,18 @@ function renderListingGrids() {
   function cardHtml(item) {
     const typeLabel = item.type === 'landed' ? 'Landed' : 'Condo / Apartment';
     return `
-      <div class="listing-card" data-type="${item.type}">
-        <div class="listing-photo"><span class="listing-tag">${item.tag}</span></div>
+      <a class="listing-card" data-type="${esc(item.type)}" href="project.html?id=${encodeURIComponent(item.id)}">
+        <div class="listing-photo"><span class="listing-tag">${esc(item.tag)}</span></div>
         <div class="listing-body">
           <div class="listing-type">${typeLabel}</div>
-          <div class="listing-loc">${item.location}</div>
+          <div class="listing-name">${esc(item.name)}</div>
+          <div class="listing-loc">${esc(item.location)}</div>
           <div class="listing-specs">
-            <span><b>${item.beds}</b> bed</span><span><b>${item.baths}</b> bath</span><span><b>${item.sqft}</b> sqft</span>
+            <span><b>${esc(item.beds)}</b> bed</span><span><b>${esc(item.baths)}</b> bath</span><span><b>${esc(item.buildUp)}</b></span>
           </div>
-          <button type="button" class="btn btn-primary listing-cta" data-project="${item.location.replace(/"/g, '&quot;')}">Get Full Details</button>
+          <span class="btn btn-primary listing-cta">View Project</span>
         </div>
-      </div>`;
+      </a>`;
   }
 
   const homeGrid = document.getElementById('home-listings-grid');
@@ -229,10 +288,10 @@ function initContactForm() {
   start();
 })();
 
-// ---------- New Project page: "Get Full Details" pop-up ----------
-// The listings are teasers only. When a client clicks "Get Full Details" on a
-// project, this pop-up collects their contact so the full details can be sent
-// to them on WhatsApp. Their answers are remembered in their own browser so
+// ---------- Project page: "Get Full Details" pop-up ----------
+// On each project page, the "Get Full Details" button opens this pop-up,
+// which collects the client's contact so the full details can be sent to
+// them on WhatsApp. Their answers are remembered in their own browser so
 // the form is pre-filled if they ask about another project.
 function initProjectGate() {
   const gate = document.getElementById('project-gate');
@@ -281,7 +340,7 @@ function initProjectGate() {
   }
 
   document.addEventListener('click', (e) => {
-    const cta = e.target.closest('.listing-cta');
+    const cta = e.target.closest('.gate-open-btn');
     if (cta) open(cta.dataset.project);
   });
   gate.querySelectorAll('.gate-close').forEach(b => b.addEventListener('click', close));
