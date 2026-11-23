@@ -14,12 +14,72 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   renderListingGrids();
+  renderProjectDetail();
   initCalculator();
   initListingFilters();
   initContactForm();
   initProjectGate();
   initHeroPhotoScroll();
 });
+
+// Escape text before putting it into the page.
+function esc(v) {
+  return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+// Turn any normal YouTube link into an embeddable video address.
+function youtubeEmbed(url) {
+  if (!url) return '';
+  const m = String(url).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/))([A-Za-z0-9_-]{11})/);
+  return m ? 'https://www.youtube-nocookie.com/embed/' + m[1] : '';
+}
+
+// ---------- Single project page (project.html?id=...) ----------
+function renderProjectDetail() {
+  const box = document.getElementById('project-detail');
+  if (!box || typeof PROJECT_LISTINGS === 'undefined') return;
+  const id = new URLSearchParams(location.search).get('id');
+  const item = PROJECT_LISTINGS.find(p => p.id === id);
+  if (!item) {
+    box.innerHTML = '<p class="lede">Sorry, this project could not be found.</p><a href="listings-project.html" class="btn btn-primary" style="margin-top:20px;">See All Projects</a>';
+    return;
+  }
+  document.title = item.name + ' — Swoon Properties';
+  const typeLabel = item.type === 'landed' ? 'Landed' : 'Condo / Apartment';
+  document.getElementById('project-eyebrow').textContent = item.tag + ' · ' + typeLabel;
+  document.getElementById('project-name').textContent = item.name;
+  document.getElementById('project-loc').textContent = item.location;
+
+  const facts = [
+    ['Price range', item.priceRange],
+    ['Build-up', item.buildUp],
+    ['Land area', item.landArea]
+  ].filter(f => f[1] !== '' && f[1] != null);
+  const layouts = (item.layouts || []).filter(Boolean);
+
+  const video = youtubeEmbed(item.youtube);
+  const adv = (item.advantages || []).filter(Boolean);
+
+  box.innerHTML = `
+    ${video
+      ? `<div class="project-video"><iframe src="${video}" title="YouTube video — ${esc(item.name)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`
+      : `<div class="project-video project-video-soon"><div><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19 15l14 9-14 9z" fill="currentColor"/></svg><p class="soon-title">YouTube video coming soon</p><p class="soon-sub">Stay tuned — or get the full details now on WhatsApp.</p></div></div>`}
+    <div class="project-grid">
+      <div>
+        <h2 class="project-h">Key details</h2>
+        <dl class="project-facts">
+          ${facts.map(f => `<div><dt>${f[0]}</dt><dd>${esc(f[1])}</dd></div>`).join('')}
+          ${layouts.length ? `<div class="fact-wide"><dt>Bedrooms &amp; bathrooms</dt><dd>${layouts.map(l => `<span class="layout-line">${esc(l)}</span>`).join('')}</dd></div>` : ''}
+        </dl>
+        ${adv.length ? `<h2 class="project-h">Why this property</h2><ul class="project-adv">${adv.map(a => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}
+      </div>
+      <aside class="project-cta-box">
+        <h3>Want the full details?</h3>
+        <p>Unit layouts, latest prices, promotions and booking details — I'll send them to you on WhatsApp.</p>
+        <button type="button" class="btn btn-primary gate-open-btn" data-project="${esc(item.name)} (${esc(item.location)})">Get Full Details</button>
+      </aside>
+    </div>`;
+}
 
 // ---------- New Project listing grids (homepage preview + full page) ----------
 // Both grids render from the shared PROJECT_LISTINGS array in
@@ -28,17 +88,20 @@ function renderListingGrids() {
   if (typeof PROJECT_LISTINGS === 'undefined') return;
 
   function cardHtml(item) {
+    const typeLabel = item.type === 'landed' ? 'Landed' : 'Condo / Apartment';
     return `
-      <div class="listing-card" data-type="${item.type}">
-        <div class="listing-photo"><span class="listing-tag">${item.tag}</span></div>
+      <a class="listing-card" data-type="${esc(item.type)}" href="project.html?id=${encodeURIComponent(item.id)}">
+        <div class="listing-photo"><span class="listing-tag">${esc(item.tag)}</span></div>
         <div class="listing-body">
-          <div class="listing-price">${item.price}</div>
-          <div class="listing-loc">${item.location}</div>
+          <div class="listing-type">${typeLabel}</div>
+          <div class="listing-name">${esc(item.name)}</div>
+          <div class="listing-loc">${esc(item.location)}</div>
           <div class="listing-specs">
-            <span><b>${item.beds}</b> bed</span><span><b>${item.baths}</b> bath</span><span><b>${item.sqft}</b> sqft</span>
+            <span><b>${esc(item.buildUp)}</b></span>${(item.layouts || []).length > 1 ? `<span><b>${item.layouts.length}</b> layouts</span>` : (item.layouts || []).map(l => `<span>${esc(l)}</span>`).join('')}
           </div>
+          <span class="btn btn-primary listing-cta">View Project</span>
         </div>
-      </div>`;
+      </a>`;
   }
 
   const homeGrid = document.getElementById('home-listings-grid');
@@ -227,27 +290,64 @@ function initContactForm() {
   start();
 })();
 
-// ---------- New Project page: contact pop-up before viewing ----------
-// Visitors must leave their name, phone, a few quick answers and consent before the listings
-// are shown. Once submitted, the browser remembers it so they aren't asked
-// again on later visits.
+// ---------- Project page: "Get Full Details" pop-up ----------
+// On each project page, the "Get Full Details" button opens this pop-up,
+// which collects the client's contact so the full details can be sent to
+// them on WhatsApp. Their answers are remembered in their own browser so
+// the form is pre-filled if they ask about another project.
 function initProjectGate() {
   const gate = document.getElementById('project-gate');
   if (!gate) return;
-  const KEY = 'swoonProjectAccess';
-  try { if (localStorage.getItem(KEY)) return; } catch (e) {}
-
-  document.body.classList.add('gated');
-  gate.hidden = false;
+  const KEY = 'swoonLeadAnswers';
   const form = gate.querySelector('form');
   const status = gate.querySelector('.gate-status');
   const btn = form.querySelector('.gate-submit');
-  setTimeout(() => { const f = gate.querySelector('input:not([type=hidden])'); if (f) f.focus(); }, 50);
+  const thanks = gate.querySelector('.gate-thanks');
+  const projectInput = form.querySelector('input[name=project]');
+  const projectLabel = gate.querySelector('.gate-project');
+  let lastFocus = null;
 
-  gate.querySelector('.gate-close').addEventListener('click', () => {
+  function prefill() {
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+    if (!saved) return;
+    Object.keys(saved).forEach(name => {
+      const els = form.querySelectorAll(`[name="${name}"]`);
+      els.forEach(el => {
+        if (el.type === 'radio') el.checked = el.value === saved[name];
+        else el.value = saved[name];
+      });
+    });
+  }
+
+  function open(project) {
+    lastFocus = document.activeElement;
+    projectInput.value = project;
+    projectLabel.textContent = project;
+    gate.classList.remove('is-done');
+    form.hidden = false;
+    thanks.hidden = true;
+    status.textContent = '';
+    btn.disabled = false;
+    prefill();
+    gate.hidden = false;
+    document.body.classList.add('gate-open');
+    setTimeout(() => { const f = form.querySelector('input:not([type=hidden])'); if (f) f.focus(); }, 50);
+  }
+
+  function close() {
     gate.hidden = true;
-    document.body.classList.remove('gated');
+    document.body.classList.remove('gate-open');
+    if (lastFocus) lastFocus.focus();
+  }
+
+  document.addEventListener('click', (e) => {
+    const cta = e.target.closest('.gate-open-btn');
+    if (cta) open(cta.dataset.project);
   });
+  gate.querySelectorAll('.gate-close').forEach(b => b.addEventListener('click', close));
+  gate.addEventListener('click', (e) => { if (e.target === gate) close(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !gate.hidden) close(); });
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -255,14 +355,18 @@ function initProjectGate() {
     status.textContent = 'Sending…';
     status.style.color = 'var(--text-soft)';
     try {
-      const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } });
+      const data = new FormData(form);
+      const res = await fetch(form.action, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } });
       if (!res.ok) throw new Error('failed');
-      try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
+      try {
+        const keep = {};
+        ['name', 'phone', 'bought_home_before', 'knows_loan_eligibility', 'preferred_contact_time'].forEach(k => { if (data.get(k)) keep[k] = data.get(k); });
+        localStorage.setItem(KEY, JSON.stringify(keep));
+      } catch (e) {}
+      gate.classList.add('is-done');
       form.hidden = true;
-      gate.querySelectorAll('.gate-lead, #gate-title, .gate-box > .eyebrow, .gate-back').forEach(el => el.hidden = true);
-      const thanks = gate.querySelector('.gate-thanks');
       thanks.hidden = false;
-      thanks.querySelector('.gate-close').focus();
+      thanks.querySelector('button').focus();
     } catch (err) {
       status.textContent = 'Something went wrong — please try again, or WhatsApp me at +6012 925 1368.';
       status.style.color = '#A9793C';

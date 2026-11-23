@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project — Swoon Properties</title>
+<meta name="description" content="New project details from Swoon Properties — Klang Valley &amp; Selangor.">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="css/styles.css?v=9">
+</head>
+<body>
+
+<header class="site">
+  <div class="nav-row">
+    <a href="index.html" class="brand">
+      <svg class="mark" viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg">
+        <path d="M28 8 L44 14 L44 28 C44 38 36 45 28 48 C20 45 12 38 12 28 L12 14 Z" fill="#2C4A3B"/>
+        <text x="28" y="34" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="19" font-weight="600" fill="#F3EFE6">S</text>
+      </svg>
+      <span>Swoon Properties<small>Real Estate</small></span>
+    </a>
+    <nav class="links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Me</a>
+      <a href="services.html">Services</a>
+      <a href="eligibility.html">Check Eligibility</a>
+      <a href="listings-project.html" class="active">New Project</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="contact.html" class="btn btn-primary">Get in Touch</a>
+      <button class="menu-toggle" aria-label="Toggle menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero" style="padding:48px 0 36px;">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <a href="listings-project.html" class="project-back">← All projects</a>
+      <p class="eyebrow" id="project-eyebrow"></p>
+      <h1 id="project-name">Loading…</h1>
+      <p class="lede" id="project-loc"></p>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap" id="project-detail"></div>
+</section>
+
+<div class="gate" id="project-gate" hidden>
+  <div class="gate-box" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <button type="button" class="gate-x gate-close" aria-label="Close">×</button>
+    <p class="eyebrow gate-project gate-head"></p>
+    <h2 id="gate-title" class="gate-head">Get full project details</h2>
+    <p class="gate-intro gate-head">Leave your contact and I'll WhatsApp you the full details of this project.</p>
+    <form class="gate-form" action="https://formspree.io/f/mnpqlrln" method="POST">
+      <input type="hidden" name="_subject" value="New lead — Project details request">
+      <input type="hidden" name="project" value="">
+      <div class="field">
+        <label for="gate-name">Full Name</label>
+        <input type="text" id="gate-name" name="name" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="gate-phone">Phone / WhatsApp</label>
+        <input type="tel" id="gate-phone" name="phone" autocomplete="tel" placeholder="e.g. 012 345 6789" pattern="[0-9+\-\s()]{9,}" required>
+      </div>
+      <fieldset class="gate-choice">
+        <legend>Have you bought a home before?</legend>
+        <label><input type="radio" name="bought_home_before" value="Yes" required><span>Yes</span></label>
+        <label><input type="radio" name="bought_home_before" value="No"><span>No, first home</span></label>
+      </fieldset>
+      <fieldset class="gate-choice">
+        <legend>Do you know your loan eligibility?</legend>
+        <label><input type="radio" name="knows_loan_eligibility" value="Yes" required><span>Yes</span></label>
+        <label><input type="radio" name="knows_loan_eligibility" value="No"><span>No</span></label>
+        <label><input type="radio" name="knows_loan_eligibility" value="Not sure"><span>Not sure</span></label>
+      </fieldset>
+      <div class="field">
+        <label for="gate-time">What time do you prefer us to contact you?</label>
+        <select id="gate-time" name="preferred_contact_time" required>
+          <option value="" disabled selected>Choose a time</option>
+          <option>Morning (9am – 12pm)</option>
+          <option>Afternoon (12pm – 5pm)</option>
+          <option>Evening (5pm – 9pm)</option>
+          <option>Anytime</option>
+        </select>
+      </div>
+      <label class="gate-consent">
+        <input type="checkbox" name="consent" value="Agreed to Terms &amp; Conditions and to be contacted about new projects" required>
+        <span>I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms &amp; Conditions</a> and allow Swoon Properties to contact me.</span>
+      </label>
+      <button type="submit" class="btn btn-primary gate-submit">Send Me the Details</button>
+      <p class="form-note gate-status" aria-live="polite"></p>
+    </form>
+    <div class="gate-thanks" hidden>
+      <p class="eyebrow">Submitted</p>
+      <h2>Thank you!</h2>
+      <p class="gate-intro">I'll WhatsApp you the full details of this project shortly. If you'd like to contact me immediately, reach me at <a href="https://wa.link/ijambc" target="_blank" rel="noopener">+6012 925 1368</a>.</p>
+      <button type="button" class="btn btn-primary gate-submit gate-close">Close</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p class="foot-brand">Swoon Properties</p>
+      <p style="margin-top:10px;max-width:32ch;">Let me help you find and finance your dream home — one trusted contact, from start to finish.</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="about.html">About Me</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="eligibility.html">Check Eligibility</a></li>
+        <li><a href="listings-project.html">Project Listings</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:swoonproperty@gmail.com">swoonproperty@gmail.com</a></li>
+        <li><a href="https://wa.link/ijambc" target="_blank" rel="noopener">+6012 925 1368</a></li>
+        <li><a href="contact.html">Send a Message →</a></li>
+        <li><a href="https://instagram.com/swoonproperties" target="_blank" rel="noopener">Instagram: @swoonproperties</a></li>
+        <li><a href="https://facebook.com/SwoonEst" target="_blank" rel="noopener">Facebook: Swoon Est.</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:24px;">
+    <p style="font-size:0.72rem;color:#8FA096;max-width:760px;line-height:1.6;">
+      <strong style="color:#B9C4BC;">Disclaimer:</strong> All loan and affordability figures on this site, including the loan calculator, are estimates for reference only. They are not a loan offer, approval or guarantee — final approval, interest rates and loan terms are subject to the bank's assessment.
+    </p>
+  </div>
+
+  <div class="foot-bottom">
+    <span>© 2026 Swoon Properties. All rights reserved.</span>
+    <a href="terms.html">Terms &amp; Conditions</a>
+  </div>
+</footer>
+<script src="js/projects-data.js?v=5"></script>
+<script src="js/main.js?v=10"></script>
+</body>
+</html>
