@@ -60,7 +60,7 @@ const PROJECT_LISTINGS = [
     ],
     buildUp: "323 / 484 / 657 sqft",
     landArea: "",
-    priceRange: "RM 699k – RM 1.9 mil",
+    priceRange: "RM 699k – RM 1,546,200",
     photos: [
       "assets/projects/maba-1-exterior.jpg",
       "assets/projects/maba-2-sky-garden.jpg",
