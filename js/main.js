@@ -120,7 +120,7 @@ function renderProjectDetail() {
     return;
   }
   document.title = item.name + ' — Swoon Properties';
-  const typeLabel = item.type === 'landed' ? 'Landed' : 'Condo / Apartment';
+  const typeLabel = item.propertyType || (item.type === 'landed' ? 'Landed' : 'Condo / Apartment');
   document.getElementById('project-eyebrow').textContent = item.tag + ' · ' + typeLabel;
   document.getElementById('project-name').textContent = item.name;
   document.getElementById('project-loc').textContent = item.location;
@@ -162,10 +162,12 @@ function renderListingGrids() {
   if (typeof PROJECT_LISTINGS === 'undefined') return;
 
   function cardHtml(item) {
-    const typeLabel = item.type === 'landed' ? 'Landed' : 'Condo / Apartment';
+    const typeLabel = esc(item.propertyType || (item.type === 'landed' ? 'Landed' : 'Condo / Apartment'));
+    const yt = youtubeEmbed(item.youtube).split('/embed/')[1];
+    const cover = (item.photos || [])[0] || (yt ? `https://i.ytimg.com/vi/${yt}/hqdefault.jpg` : '');
     return `
       <a class="listing-card" data-type="${esc(item.type)}" href="project.html?id=${encodeURIComponent(item.id)}">
-        <div class="listing-photo"${(item.photos || [])[0] ? ` style="background-image:url('${esc(item.photos[0])}')"` : ''}><span class="listing-tag">${esc(item.tag)}</span></div>
+        <div class="listing-photo"${cover ? ` style="background-image:url('${esc(cover)}'),linear-gradient(135deg,var(--parchment-dim),var(--line))"` : ''}><span class="listing-tag">${esc(item.tag)}</span></div>
         <div class="listing-body">
           <div class="listing-type">${typeLabel}</div>
           <div class="listing-name">${esc(item.name)}</div>
