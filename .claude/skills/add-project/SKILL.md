@@ -63,6 +63,8 @@ Expected completion:
 - **VR or map, never both:** if `vrTour` is set, the page shows the 360° tour; the
   Google Map only appears when there is no VR link.
 - No YouTube link → the slider ends with a "YouTube video coming soon" slide.
+- Project cards on the New Project page show only Price range and Expected
+  completion (each hidden if empty).
 - Empty fields are hidden automatically.
 - Key details shows: Price range, Tenure, Build-up, Expected completion, Land area,
   Bedrooms & bathrooms.

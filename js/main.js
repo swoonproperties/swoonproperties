@@ -195,9 +195,10 @@ function renderListingGrids() {
           <div class="listing-type">${typeLabel}</div>
           <div class="listing-name">${esc(item.name)}</div>
           <div class="listing-loc">${esc(item.location)}</div>
-          <div class="listing-specs">
-            <span><b>${esc(item.buildUp)}</b></span>${item.completion ? `<span>Completion <b>${esc(item.completion)}</b></span>` : ''}${(item.layouts || []).length > 1 ? `<span><b>${item.layouts.length}</b> layouts</span>` : (item.layouts || []).map(l => `<span>${esc(l)}</span>`).join('')}
-          </div>
+          ${item.priceRange || item.completion ? `<dl class="listing-facts">
+            ${item.priceRange ? `<div><dt>Price range</dt><dd>${esc(item.priceRange)}</dd></div>` : ''}
+            ${item.completion ? `<div><dt>Expected completion</dt><dd>${esc(item.completion)}</dd></div>` : ''}
+          </dl>` : ''}
           <span class="btn btn-primary listing-cta">View Project</span>
         </div>
       </a>`;
