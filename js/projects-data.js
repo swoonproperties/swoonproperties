@@ -41,7 +41,8 @@
 //               the project card.
 //               (any normal YouTube link works: youtube.com/watch?v=...,
 //               youtu.be/..., or youtube.com/shorts/...)
-//   vrTour      link to a 360° virtual tour — leave "" if none
+//   vrTour      link to a 360° virtual tour — shown inside the project page,
+//               with an "Open full screen" link. Leave "" if none
 //   advantages  list of selling points, each in "quotes" and separated
 //               by commas
 //   featured    true to also show this listing in the homepage preview

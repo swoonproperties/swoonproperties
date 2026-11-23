@@ -44,6 +44,7 @@ function galleryHtml(item, video) {
     ? `<div class="gallery-slide is-video"><iframe src="${video}" title="YouTube video — ${esc(item.name)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`
     : `<div class="gallery-slide is-video project-video-soon"><div><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19 15l14 9-14 9z" fill="currentColor"/></svg><p class="soon-title">YouTube video coming soon</p><p class="soon-sub">Stay tuned — or get the full details now on WhatsApp.</p></div></div>`);
   const many = slides.length > 1;
+  const ytId = video ? video.split('/embed/')[1] : '';
   return `
     <div class="gallery" aria-roledescription="carousel" aria-label="${esc(item.name)} photos and video">
       <div class="gallery-viewport">
@@ -53,7 +54,8 @@ function galleryHtml(item, video) {
           <button type="button" class="gallery-arrow next" aria-label="Next">›</button>` : ''}
       </div>
       ${many ? `
-        <div class="gallery-dots">${slides.map((_, i) => `<button type="button" class="gallery-dot${i ? '' : ' is-active'}${i === slides.length - 1 ? ' is-video-dot' : ''}" aria-label="${i === slides.length - 1 ? 'Video' : 'Photo ' + (i + 1)}"></button>`).join('')}</div>` : ''}
+        <div class="gallery-thumbs">${photos.map((src, i) =>
+          `<button type="button" class="gallery-dot gallery-thumb${i ? '' : ' is-active'}" aria-label="Photo ${i + 1}"><img src="${esc(src)}" alt="" loading="lazy"></button>`).join('')}<button type="button" class="gallery-dot gallery-thumb is-video-thumb" aria-label="Video"${ytId ? ` style="background-image:url('https://i.ytimg.com/vi/${ytId}/mqdefault.jpg')"` : ''}><span class="thumb-play" aria-hidden="true">▶</span><span class="thumb-label">${video ? 'Video' : 'Soon'}</span></button></div>` : ''}
     </div>`;
 }
 
@@ -74,6 +76,8 @@ function initGallery() {
     i = (n + slides.length) % slides.length;
     track.style.transform = `translateX(-${i * 100}%)`;
     dots.forEach((d, j) => d.classList.toggle('is-active', j === i));
+    const strip = g.querySelector('.gallery-thumbs');
+    if (strip && dots[i]) strip.scrollTo({ left: dots[i].offsetLeft - strip.clientWidth / 2 + dots[i].clientWidth / 2, behavior: 'smooth' });
     slides.forEach((s, j) => s.setAttribute('aria-hidden', j !== i));
     if (i === last) stop();
   }
@@ -135,17 +139,21 @@ function renderProjectDetail() {
 
   const video = youtubeEmbed(item.youtube);
   const adv = (item.advantages || []).filter(Boolean);
+  const vr = /^https?:\/\//i.test(item.vrTour || '') ? item.vrTour : '';
 
   box.innerHTML = `
-    ${galleryHtml(item, video)}
     <div class="project-grid">
       <div>
+        ${galleryHtml(item, video)}
         <h2 class="project-h">Key details</h2>
         <dl class="project-facts">
           ${facts.map(f => `<div><dt>${f[0]}</dt><dd>${esc(f[1])}</dd></div>`).join('')}
           ${layouts.length ? `<div class="fact-wide"><dt>Bedrooms &amp; bathrooms</dt><dd>${layouts.map(l => `<span class="layout-line">${esc(l)}</span>`).join('')}</dd></div>` : ''}
-          ${/^https?:\/\//i.test(item.vrTour || '') ? `<div><dt>360° VR tour</dt><dd><a class="vr-link" href="${esc(item.vrTour)}" target="_blank" rel="noopener">View virtual tour <span aria-hidden="true">↗</span></a></dd></div>` : ''}
         </dl>
+        ${vr ? `
+        <h2 class="project-h">360° virtual tour</h2>
+        <div class="vr-frame"><iframe src="${esc(vr)}" title="360° virtual tour — ${esc(item.name)}" loading="lazy" allow="fullscreen; accelerometer; gyroscope; xr-spatial-tracking" allowfullscreen></iframe></div>
+        <p class="vr-note">Drag to look around. <a class="vr-link" href="${esc(vr)}" target="_blank" rel="noopener">Open full screen <span aria-hidden="true">↗</span></a></p>` : ''}
         ${adv.length ? `<h2 class="project-h">Why this property</h2><ul class="project-adv">${adv.map(a => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}
       </div>
       <aside class="project-cta-box">
