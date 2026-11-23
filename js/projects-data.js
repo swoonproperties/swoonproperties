@@ -108,7 +108,7 @@ const PROJECT_LISTINGS = [
       "assets/projects/times-square-2-1-skyline.jpg"
     ],
     youtube: "",
-    vrTour: "https://berjayaproperties.com/project/times-square-2/360",
+    vrTour: "",
     mapLocation: "Berjaya Times Square, Kuala Lumpur",
     advantages: [
       "Right next to Berjaya Times Square",
