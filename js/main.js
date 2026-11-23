@@ -166,7 +166,7 @@ function renderProjectDetail() {
         ${vr ? `<div>
           <h2 class="project-h">360° virtual tour</h2>
           <div class="vr-frame"><iframe src="${esc(vr)}" title="360° virtual tour — ${esc(item.name)}" loading="lazy" allow="fullscreen; accelerometer; gyroscope; xr-spatial-tracking" allowfullscreen></iframe></div>
-          <p class="vr-note">Drag to look around. <a class="vr-link" href="${esc(vr)}" target="_blank" rel="noopener">Open full screen <span aria-hidden="true">↗</span></a></p>
+          <p class="vr-note">Drag to look around. <button type="button" class="vr-link vr-fullscreen">View full screen <span aria-hidden="true">⤢</span></button></p>
         </div>` : ''}
         ${map ? `<div>
           <h2 class="project-h">Location</h2>
@@ -176,6 +176,16 @@ function renderProjectDetail() {
       </div>` : ''}
     </div>`;
   initGallery();
+  // Full screen keeps visitors on this site (no link to the developer's page).
+  const fsBtn = box.querySelector('.vr-fullscreen');
+  if (fsBtn) {
+    const frame = box.querySelector('.pl-vr .vr-frame');
+    const canFs = frame.requestFullscreen || frame.webkitRequestFullscreen;
+    if (!canFs) fsBtn.hidden = true;
+    fsBtn.addEventListener('click', () => {
+      (frame.requestFullscreen || frame.webkitRequestFullscreen).call(frame);
+    });
+  }
 }
 
 // ---------- New Project listing grids (homepage preview + full page) ----------
