@@ -25,7 +25,13 @@
 //   buildUp     built-up area, e.g. "980 – 1,200 sqft"
 //   landArea    land area, e.g. "20' x 70'" — leave "" for condos
 //   priceRange  e.g. "RM 420,000 – RM 520,000" — leave "" to hide it
-//   youtube     the YouTube video link — leave "" if none (the page then
+//   photos      property pictures, shown as a slider on the project page
+//               (the first one is also the picture on the project card).
+//               Upload the pictures into the assets/projects folder, then
+//               list them here, e.g.
+//               ["assets/projects/rawang-1.jpg", "assets/projects/rawang-2.jpg"]
+//               Leave [] if you have no pictures yet.
+//   youtube     the YouTube video link — the last slide of the slider — leave "" if none (the page then
 //               shows "YouTube video coming soon")
 //               (any normal YouTube link works: youtube.com/watch?v=...,
 //               youtu.be/..., or youtube.com/shorts/...)
@@ -47,6 +53,7 @@ const PROJECT_LISTINGS = [
     buildUp: "980 – 1,200 sqft",
     landArea: "20' x 70'",
     priceRange: "RM 420,000 – RM 520,000",
+    photos: [],
     youtube: "",
     advantages: [
       "Freehold, gated and guarded community",
@@ -65,6 +72,7 @@ const PROJECT_LISTINGS = [
     buildUp: "750 – 900 sqft",
     landArea: "",
     priceRange: "RM 380,000 – RM 450,000",
+    photos: [],
     youtube: "",
     advantages: [
       "Walking distance to MRT station",
@@ -83,6 +91,7 @@ const PROJECT_LISTINGS = [
     buildUp: "1,800 – 2,100 sqft",
     landArea: "40' x 80'",
     priceRange: "RM 650,000 – RM 780,000",
+    photos: [],
     youtube: "",
     advantages: [
       "Freehold with spacious land",
@@ -101,6 +110,7 @@ const PROJECT_LISTINGS = [
     buildUp: "900 – 1,050 sqft",
     landArea: "",
     priceRange: "RM 350,000 – RM 420,000",
+    photos: [],
     youtube: "",
     advantages: [
       "Early-bird pricing for first buyers",
