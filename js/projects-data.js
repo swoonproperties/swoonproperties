@@ -72,7 +72,7 @@ const PROJECT_LISTINGS = [
     landArea: "",
     priceRange: "RM 699,000 – RM 1,546,200",
     tenure: "Leasehold",
-    completion: "",
+    completion: "2031",
     photos: [
       "assets/projects/maba-1-exterior.jpg",
       "assets/projects/maba-2-sky-garden.jpg",
