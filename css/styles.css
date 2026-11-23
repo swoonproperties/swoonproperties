@@ -227,7 +227,7 @@ section.tight{padding:44px 0;}
 .listing-body{padding:20px 22px 24px;}
 .listing-price{font-family:var(--display);font-size:1.4rem;color:var(--ink);}
 .listing-loc{color:var(--text-soft);font-size:0.9rem;margin-top:2px;}
-.listing-specs{display:flex;gap:16px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line);}
+.listing-specs{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line);}
 .listing-specs span{font-family:var(--mono);font-size:0.78rem;color:var(--text-soft);}
 .listing-specs b{color:var(--ink);font-weight:600;}
 

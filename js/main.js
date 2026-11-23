@@ -133,6 +133,7 @@ function renderProjectDetail() {
     ['Price range', item.priceRange],
     ['Tenure', item.tenure],
     ['Build-up', item.buildUp],
+    ['Expected completion', item.completion],
     ['Land area', item.landArea]
   ].filter(f => f[1] !== '' && f[1] != null);
   const layouts = (item.layouts || []).filter(Boolean);
@@ -195,7 +196,7 @@ function renderListingGrids() {
           <div class="listing-name">${esc(item.name)}</div>
           <div class="listing-loc">${esc(item.location)}</div>
           <div class="listing-specs">
-            <span><b>${esc(item.buildUp)}</b></span>${(item.layouts || []).length > 1 ? `<span><b>${item.layouts.length}</b> layouts</span>` : (item.layouts || []).map(l => `<span>${esc(l)}</span>`).join('')}
+            <span><b>${esc(item.buildUp)}</b></span>${item.completion ? `<span>Completion <b>${esc(item.completion)}</b></span>` : ''}${(item.layouts || []).length > 1 ? `<span><b>${item.layouts.length}</b> layouts</span>` : (item.layouts || []).map(l => `<span>${esc(l)}</span>`).join('')}
           </div>
           <span class="btn btn-primary listing-cta">View Project</span>
         </div>
