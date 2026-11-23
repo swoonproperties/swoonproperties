@@ -34,6 +34,81 @@ function youtubeEmbed(url) {
   return m ? 'https://www.youtube-nocookie.com/embed/' + m[1] : '';
 }
 
+// Builds the picture + video slider for a project page. Photos come first,
+// then the YouTube video (or a "coming soon" slide if there's no video yet).
+function galleryHtml(item, video) {
+  const photos = (item.photos || []).filter(Boolean);
+  const slides = photos.map((src, i) =>
+    `<div class="gallery-slide"><img src="${esc(src)}" alt="${esc(item.name)} — photo ${i + 1}" ${i ? 'loading="lazy"' : ''}></div>`);
+  slides.push(video
+    ? `<div class="gallery-slide is-video"><iframe src="${video}" title="YouTube video — ${esc(item.name)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`
+    : `<div class="gallery-slide is-video project-video-soon"><div><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19 15l14 9-14 9z" fill="currentColor"/></svg><p class="soon-title">YouTube video coming soon</p><p class="soon-sub">Stay tuned — or get the full details now on WhatsApp.</p></div></div>`);
+  const many = slides.length > 1;
+  return `
+    <div class="gallery" aria-roledescription="carousel" aria-label="${esc(item.name)} photos and video">
+      <div class="gallery-viewport">
+        <div class="gallery-track">${slides.join('')}</div>
+        ${many ? `
+          <button type="button" class="gallery-arrow prev" aria-label="Previous">‹</button>
+          <button type="button" class="gallery-arrow next" aria-label="Next">›</button>` : ''}
+      </div>
+      ${many ? `
+        <div class="gallery-dots">${slides.map((_, i) => `<button type="button" class="gallery-dot${i ? '' : ' is-active'}${i === slides.length - 1 ? ' is-video-dot' : ''}" aria-label="${i === slides.length - 1 ? 'Video' : 'Photo ' + (i + 1)}"></button>`).join('')}</div>` : ''}
+    </div>`;
+}
+
+// Makes the project gallery slide: arrows, dots, swipe, and auto-play
+// through the photos every 5 seconds. Auto-play stops on the video slide.
+function initGallery() {
+  const g = document.querySelector('.gallery');
+  if (!g) return;
+  const track = g.querySelector('.gallery-track');
+  const slides = g.querySelectorAll('.gallery-slide');
+  const dots = g.querySelectorAll('.gallery-dot');
+  if (slides.length < 2) return;
+  let i = 0, timer = null, userStopped = false;
+  const last = slides.length - 1;
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function go(n) {
+    i = (n + slides.length) % slides.length;
+    track.style.transform = `translateX(-${i * 100}%)`;
+    dots.forEach((d, j) => d.classList.toggle('is-active', j === i));
+    slides.forEach((s, j) => s.setAttribute('aria-hidden', j !== i));
+    if (i === last) stop();
+  }
+  function start() {
+    stop();
+    if (userStopped || reduce || i === last) return;
+    timer = setInterval(() => go(i + 1), 5000);
+  }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } }
+  function manual(n) { go(n); userStopped = true; stop(); }
+
+  g.querySelector('.prev').addEventListener('click', () => manual(i - 1));
+  g.querySelector('.next').addEventListener('click', () => manual(i + 1));
+  dots.forEach((d, j) => d.addEventListener('click', () => manual(j)));
+  g.addEventListener('mouseenter', stop);
+  g.addEventListener('mouseleave', start);
+
+  let x0 = null;
+  track.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  track.addEventListener('touchend', e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 40) manual(i + (dx < 0 ? 1 : -1));
+    x0 = null;
+  });
+  g.setAttribute('tabindex', '0');
+  g.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') manual(i - 1);
+    if (e.key === 'ArrowRight') manual(i + 1);
+  });
+
+  go(0);
+  start();
+}
+
 // ---------- Single project page (project.html?id=...) ----------
 function renderProjectDetail() {
   const box = document.getElementById('project-detail');
@@ -61,9 +136,7 @@ function renderProjectDetail() {
   const adv = (item.advantages || []).filter(Boolean);
 
   box.innerHTML = `
-    ${video
-      ? `<div class="project-video"><iframe src="${video}" title="YouTube video — ${esc(item.name)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`
-      : `<div class="project-video project-video-soon"><div><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19 15l14 9-14 9z" fill="currentColor"/></svg><p class="soon-title">YouTube video coming soon</p><p class="soon-sub">Stay tuned — or get the full details now on WhatsApp.</p></div></div>`}
+    ${galleryHtml(item, video)}
     <div class="project-grid">
       <div>
         <h2 class="project-h">Key details</h2>
@@ -79,6 +152,7 @@ function renderProjectDetail() {
         <button type="button" class="btn btn-primary gate-open-btn" data-project="${esc(item.name)} (${esc(item.location)})">Get Full Details</button>
       </aside>
     </div>`;
+  initGallery();
 }
 
 // ---------- New Project listing grids (homepage preview + full page) ----------
@@ -91,7 +165,7 @@ function renderListingGrids() {
     const typeLabel = item.type === 'landed' ? 'Landed' : 'Condo / Apartment';
     return `
       <a class="listing-card" data-type="${esc(item.type)}" href="project.html?id=${encodeURIComponent(item.id)}">
-        <div class="listing-photo"><span class="listing-tag">${esc(item.tag)}</span></div>
+        <div class="listing-photo"${(item.photos || [])[0] ? ` style="background-image:url('${esc(item.photos[0])}')"` : ''}><span class="listing-tag">${esc(item.tag)}</span></div>
         <div class="listing-body">
           <div class="listing-type">${typeLabel}</div>
           <div class="listing-name">${esc(item.name)}</div>
