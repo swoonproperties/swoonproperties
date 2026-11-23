@@ -41,6 +41,12 @@
 //               the project card.
 //               (any normal YouTube link works: youtube.com/watch?v=...,
 //               youtu.be/..., or youtube.com/shorts/...)
+//   vrTour      link to a 360° virtual tour — shown inside the project page,
+//               with an "Open full screen" link. Leave "" if none
+//   mapLocation place name or address for a Google Map, e.g.
+//               "Merdeka 118, Kuala Lumpur". The map is ONLY shown when the
+//               project has no vrTour — the VR tour always takes its place.
+//               Leave "" for no map.
 //   advantages  list of selling points, each in "quotes" and separated
 //               by commas
 //   featured    true to also show this listing in the homepage preview
@@ -72,6 +78,8 @@ const PROJECT_LISTINGS = [
       "assets/projects/maba-5-pool-deck.jpg"
     ],
     youtube: "https://www.youtube.com/watch?v=Si2LbaTWpZ8",
+    vrTour: "https://360vr.my/exsim/maba/",
+    mapLocation: "Merdeka 118, Kuala Lumpur",
     advantages: [
       "Right across Merdeka 118, the 2nd tallest building in the world",
       "160m from Merdeka 118 MRT station",
