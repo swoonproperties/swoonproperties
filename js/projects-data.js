@@ -43,6 +43,8 @@
 //               youtu.be/..., or youtube.com/shorts/...)
 //   vrTour      link to a 360° virtual tour — shown inside the project page,
 //               with an "Open full screen" link. Leave "" if none
+//   mapLocation what to show on the Google map — a place name or address,
+//               e.g. "Merdeka 118, Kuala Lumpur". Leave "" to hide the map
 //   advantages  list of selling points, each in "quotes" and separated
 //               by commas
 //   featured    true to also show this listing in the homepage preview
@@ -75,6 +77,7 @@ const PROJECT_LISTINGS = [
     ],
     youtube: "https://www.youtube.com/watch?v=Si2LbaTWpZ8",
     vrTour: "https://360vr.my/exsim/maba/",
+    mapLocation: "Merdeka 118, Kuala Lumpur",
     advantages: [
       "Right across Merdeka 118, the 2nd tallest building in the world",
       "160m from Merdeka 118 MRT station",

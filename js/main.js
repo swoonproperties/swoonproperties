@@ -140,27 +140,37 @@ function renderProjectDetail() {
   const video = youtubeEmbed(item.youtube);
   const adv = (item.advantages || []).filter(Boolean);
   const vr = /^https?:\/\//i.test(item.vrTour || '') ? item.vrTour : '';
+  const map = (item.mapLocation || '').trim();
 
   box.innerHTML = `
-    <div class="project-grid">
-      <div>
-        ${galleryHtml(item, video)}
+    <div class="project-layout">
+      <div class="pl-gallery">${galleryHtml(item, video)}</div>
+      <aside class="pl-side">
         <h2 class="project-h">Key details</h2>
         <dl class="project-facts">
           ${facts.map(f => `<div><dt>${f[0]}</dt><dd>${esc(f[1])}</dd></div>`).join('')}
-          ${layouts.length ? `<div class="fact-wide"><dt>Bedrooms &amp; bathrooms</dt><dd>${layouts.map(l => `<span class="layout-line">${esc(l)}</span>`).join('')}</dd></div>` : ''}
+          ${layouts.length ? `<div><dt>Bedrooms &amp; bathrooms</dt><dd>${layouts.map(l => `<span class="layout-line">${esc(l)}</span>`).join('')}</dd></div>` : ''}
         </dl>
-        ${vr ? `
-        <h2 class="project-h">360° virtual tour</h2>
-        <div class="vr-frame"><iframe src="${esc(vr)}" title="360° virtual tour — ${esc(item.name)}" loading="lazy" allow="fullscreen; accelerometer; gyroscope; xr-spatial-tracking" allowfullscreen></iframe></div>
-        <p class="vr-note">Drag to look around. <a class="vr-link" href="${esc(vr)}" target="_blank" rel="noopener">Open full screen <span aria-hidden="true">↗</span></a></p>` : ''}
-        ${adv.length ? `<h2 class="project-h">Why this property</h2><ul class="project-adv">${adv.map(a => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}
-      </div>
-      <aside class="project-cta-box">
-        <h3>Want the full details?</h3>
-        <p>Unit layouts, latest prices, promotions and booking details — I'll send them to you on WhatsApp.</p>
-        <button type="button" class="btn btn-primary gate-open-btn" data-project="${esc(item.name)} (${esc(item.location)})">Get Full Details</button>
+        <div class="project-cta-box">
+          <h3>Want the full details?</h3>
+          <p>Unit layouts, latest prices, promotions and booking details — I'll send them to you on WhatsApp.</p>
+          <button type="button" class="btn btn-primary gate-open-btn" data-project="${esc(item.name)} (${esc(item.location)})">Get Full Details</button>
+        </div>
       </aside>
+      ${adv.length ? `<div class="pl-why"><h2 class="project-h">Why this property</h2><ul class="project-adv">${adv.map(a => `<li>${esc(a)}</li>`).join('')}</ul></div>` : ''}
+      ${vr || map ? `
+      <div class="pl-vr${vr && map ? ' has-two' : ''}">
+        ${vr ? `<div>
+          <h2 class="project-h">360° virtual tour</h2>
+          <div class="vr-frame"><iframe src="${esc(vr)}" title="360° virtual tour — ${esc(item.name)}" loading="lazy" allow="fullscreen; accelerometer; gyroscope; xr-spatial-tracking" allowfullscreen></iframe></div>
+          <p class="vr-note">Drag to look around. <a class="vr-link" href="${esc(vr)}" target="_blank" rel="noopener">Open full screen <span aria-hidden="true">↗</span></a></p>
+        </div>` : ''}
+        ${map ? `<div>
+          <h2 class="project-h">Location</h2>
+          <div class="vr-frame"><iframe src="https://www.google.com/maps?q=${encodeURIComponent(map)}&output=embed" title="Map — ${esc(item.name)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+          <p class="vr-note">Drag and zoom to explore the area. <a class="vr-link" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(map)}" target="_blank" rel="noopener">Open in Google Maps <span aria-hidden="true">↗</span></a></p>
+        </div>` : ''}
+      </div>` : ''}
     </div>`;
   initGallery();
 }
