@@ -228,7 +228,7 @@ function initContactForm() {
 })();
 
 // ---------- New Project page: contact pop-up before viewing ----------
-// Visitors must leave their name, phone and consent before the listings
+// Visitors must leave their name, phone, a few quick answers and consent before the listings
 // are shown. Once submitted, the browser remembers it so they aren't asked
 // again on later visits.
 function initProjectGate() {
@@ -241,8 +241,13 @@ function initProjectGate() {
   gate.hidden = false;
   const form = gate.querySelector('form');
   const status = gate.querySelector('.gate-status');
-  const btn = gate.querySelector('.gate-submit');
+  const btn = form.querySelector('.gate-submit');
   setTimeout(() => { const f = gate.querySelector('input:not([type=hidden])'); if (f) f.focus(); }, 50);
+
+  gate.querySelector('.gate-close').addEventListener('click', () => {
+    gate.hidden = true;
+    document.body.classList.remove('gated');
+  });
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -253,8 +258,11 @@ function initProjectGate() {
       const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } });
       if (!res.ok) throw new Error('failed');
       try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
-      gate.hidden = true;
-      document.body.classList.remove('gated');
+      form.hidden = true;
+      gate.querySelectorAll('.gate-lead, #gate-title, .gate-box > .eyebrow, .gate-back').forEach(el => el.hidden = true);
+      const thanks = gate.querySelector('.gate-thanks');
+      thanks.hidden = false;
+      thanks.querySelector('.gate-close').focus();
     } catch (err) {
       status.textContent = 'Something went wrong — please try again, or WhatsApp me at +6012 925 1368.';
       status.style.color = '#A9793C';

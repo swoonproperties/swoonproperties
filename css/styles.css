@@ -324,3 +324,15 @@ body.gated main, body.gated section, body.gated footer{filter:blur(6px);pointer-
 .legal p,.legal li{color:var(--text);line-height:1.7;margin-bottom:10px;}
 .legal ul{list-style:disc;padding-left:22px;margin-bottom:10px;}
 .legal .updated{font-family:var(--mono);font-size:.78rem;color:var(--text-soft);}
+.gate-choice{border:0;margin:0 0 16px;padding:0;display:flex;flex-wrap:wrap;gap:8px;}
+.gate-choice legend{font-family:var(--mono);font-size:0.72rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-soft);margin-bottom:8px;padding:0;width:100%;}
+.gate-choice label{position:relative;cursor:pointer;}
+.gate-choice input{position:absolute;opacity:0;width:1px;height:1px;}
+.gate-choice span{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid var(--line);border-radius:var(--radius);background:var(--parchment);font-size:.9rem;color:var(--ink);transition:border-color .2s,background .2s;}
+.gate-choice span::before{content:"";width:14px;height:14px;border:1.5px solid var(--text-soft);border-radius:2px;flex:none;}
+.gate-choice input:checked + span{border-color:var(--forest);background:#E4EBE5;}
+.gate-choice input:checked + span::before{background:var(--forest) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E") center/12px no-repeat;border-color:var(--forest);}
+.gate-choice input:focus-visible + span{outline:2px solid var(--brass);outline-offset:2px;}
+.gate .field select{font-family:var(--body);}
+.gate-thanks a{color:var(--forest);font-weight:600;text-decoration:underline;}
+.gate-box [hidden]{display:none !important;}
