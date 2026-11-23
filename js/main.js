@@ -202,7 +202,7 @@ function initContactForm() {
   var slides=document.querySelectorAll('.hero-slide');
   var dots=document.querySelectorAll('.hero-dot');
   if(slides.length<2) return;
-  var current=0, timer=null, DELAY=6000;
+  var current=0, timer=null, DELAY=5000;
   function show(i){
     if(i===current) return;
     var prev=slides[current];
