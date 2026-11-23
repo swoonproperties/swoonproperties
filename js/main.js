@@ -62,7 +62,9 @@ function renderProjectDetail() {
   const adv = (item.advantages || []).filter(Boolean);
 
   box.innerHTML = `
-    ${video ? `<div class="project-video"><iframe src="${video}" title="Showroom video — ${esc(item.name)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>` : ''}
+    ${video
+      ? `<div class="project-video"><iframe src="${video}" title="Showroom video — ${esc(item.name)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`
+      : `<div class="project-video project-video-soon"><div><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19 15l14 9-14 9z" fill="currentColor"/></svg><p class="soon-title">Showroom video coming soon</p><p class="soon-sub">Stay tuned — or get the full details now on WhatsApp.</p></div></div>`}
     <div class="project-grid">
       <div>
         <h2 class="project-h">Key details</h2>

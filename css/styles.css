@@ -368,3 +368,6 @@ a.listing-card:hover{box-shadow:0 10px 28px rgba(22,36,30,.12);transform:transla
 .project-cta-box h3{color:var(--white);font-family:var(--display);font-size:1.4rem;margin-bottom:10px;}
 .project-cta-box p{font-size:.95rem;margin-bottom:20px;}
 .project-cta-box .btn{width:100%;justify-content:center;background:var(--brass);}
+.project-video-soon{aspect-ratio:21/9;min-height:230px;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:linear-gradient(135deg,#1E3229,var(--ink));color:var(--brass-light);}
+.project-video-soon .soon-title{font-family:var(--display);font-size:clamp(1.3rem,3vw,2rem);color:var(--white);margin:16px 0 6px;}
+.project-video-soon .soon-sub{color:#9FB0A6;font-size:.95rem;}
