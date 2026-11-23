@@ -62,7 +62,7 @@ const PROJECT_LISTINGS = [
     ],
     buildUp: "323 / 484 / 657 sqft",
     landArea: "",
-    priceRange: "RM 699k – RM 1,546,200",
+    priceRange: "RM 699,000 – RM 1,546,200",
     tenure: "Leasehold",
     photos: [
       "assets/projects/maba-1-exterior.jpg",
@@ -75,7 +75,7 @@ const PROJECT_LISTINGS = [
     advantages: [
       "Right across Merdeka 118, the 2nd tallest building in the world",
       "160m from Merdeka 118 MRT station",
-      "Within 3km of KLCC, KL Tower, TRX and Pavilion Kuala Lumpur"
+      "Within 3km of KL City Centre, KL Tower, TRX and Pavilion Kuala Lumpur"
     ],
     featured: true
   }
