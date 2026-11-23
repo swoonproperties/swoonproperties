@@ -144,6 +144,7 @@ function renderProjectDetail() {
         <dl class="project-facts">
           ${facts.map(f => `<div><dt>${f[0]}</dt><dd>${esc(f[1])}</dd></div>`).join('')}
           ${layouts.length ? `<div class="fact-wide"><dt>Bedrooms &amp; bathrooms</dt><dd>${layouts.map(l => `<span class="layout-line">${esc(l)}</span>`).join('')}</dd></div>` : ''}
+          ${/^https?:\/\//i.test(item.vrTour || '') ? `<div><dt>360° VR tour</dt><dd><a class="vr-link" href="${esc(item.vrTour)}" target="_blank" rel="noopener">View virtual tour <span aria-hidden="true">↗</span></a></dd></div>` : ''}
         </dl>
         ${adv.length ? `<h2 class="project-h">Why this property</h2><ul class="project-adv">${adv.map(a => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}
       </div>
