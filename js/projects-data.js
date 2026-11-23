@@ -89,5 +89,29 @@ const PROJECT_LISTINGS = [
       "Within 3km of KL City Centre, KL Tower, TRX and Pavilion Kuala Lumpur"
     ],
     featured: true
+  },
+  {
+    id: "times-square-2",
+    name: "Times Square 2",
+    tag: "New Project",
+    type: "condo",
+    propertyType: "Office Suite & Residences",
+    location: "Bukit Bintang, Kuala Lumpur",
+    layouts: ["1 – 3 bedrooms"],
+    buildUp: "488 – 1,356 sqft",
+    landArea: "",
+    priceRange: "RM 688,000 – RM 2,565,000",
+    tenure: "",
+    completion: "2031",
+    photos: [],
+    youtube: "",
+    vrTour: "",
+    mapLocation: "Berjaya Times Square, Kuala Lumpur",
+    advantages: [
+      "Right next to Berjaya Times Square",
+      "350m from Hang Tuah LRT station",
+      "Within 3km of KL City Centre, Petaling Street, TRX, Pavilion Kuala Lumpur, Lot 10 and LaLaport"
+    ],
+    featured: true
   }
 ];
