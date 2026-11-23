@@ -227,7 +227,7 @@ section.tight{padding:44px 0;}
 .listing-body{padding:20px 22px 24px;}
 .listing-price{font-family:var(--display);font-size:1.4rem;color:var(--ink);}
 .listing-loc{color:var(--text-soft);font-size:0.9rem;margin-top:2px;}
-.listing-specs{display:flex;gap:16px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line);}
+.listing-specs{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line);}
 .listing-specs span{font-family:var(--mono);font-size:0.78rem;color:var(--text-soft);}
 .listing-specs b{color:var(--ink);font-weight:600;}
 
@@ -448,3 +448,7 @@ a.listing-card:hover{box-shadow:0 10px 28px rgba(36,48,40,.12);transform:transla
 @media (max-width:700px){footer .wrap > *:only-child{grid-column:1/-1;}}
 .pl-vr:not(.has-two) .vr-frame{aspect-ratio:21/9;}
 @media (max-width:860px){.pl-vr:not(.has-two) .vr-frame{aspect-ratio:4/5;}}
+.listing-facts{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line);display:grid;gap:10px;}
+.listing-facts div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;}
+.listing-facts dt{font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--text-soft);white-space:nowrap;}
+.listing-facts dd{margin:0;font-weight:600;color:var(--ink);font-size:.92rem;text-align:right;}

@@ -27,6 +27,8 @@
 //   buildUp     built-up area, e.g. "980 – 1,200 sqft"
 //   landArea    land area, e.g. "20' x 70'" — leave "" for condos
 //   priceRange  e.g. "RM 420,000 – RM 520,000" — leave "" to hide it
+//   completion  expected completion date, e.g. "Q4 2028" or "Dec 2028" —
+//               shown on the project card and in Key details. Leave "" to hide
 //   tenure      "Freehold" or "Leasehold" (e.g. "Leasehold, 99 years") —
 //               leave "" to hide it
 //   photos      property pictures, shown as a slider on the project page
@@ -70,6 +72,7 @@ const PROJECT_LISTINGS = [
     landArea: "",
     priceRange: "RM 699,000 – RM 1,546,200",
     tenure: "Leasehold",
+    completion: "2031",
     photos: [
       "assets/projects/maba-1-exterior.jpg",
       "assets/projects/maba-2-sky-garden.jpg",
