@@ -61,12 +61,18 @@ const PROJECT_LISTINGS = [
     buildUp: "323 / 484 / 657 sqft",
     landArea: "",
     priceRange: "RM 699k – RM 1.9 mil",
-    photos: [],
+    photos: [
+      "assets/projects/maba-1-exterior.jpg",
+      "assets/projects/maba-2-sky-garden.jpg",
+      "assets/projects/maba-3-pool.jpg",
+      "assets/projects/maba-4-lounge.jpg",
+      "assets/projects/maba-5-pool-deck.jpg"
+    ],
     youtube: "https://www.youtube.com/watch?v=Si2LbaTWpZ8",
     advantages: [
       "Right across Merdeka 118, the 2nd tallest building in the world",
       "160m from Merdeka 118 MRT station",
-      "Within 3km of KLCC, KL Tower, TRX and Pavilion Bukit Jalil"
+      "Within 3km of KLCC, KL Tower, TRX and Pavilion Kuala Lumpur"
     ],
     featured: true
   }

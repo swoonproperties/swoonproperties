@@ -39,7 +39,7 @@ function youtubeEmbed(url) {
 function galleryHtml(item, video) {
   const photos = (item.photos || []).filter(Boolean);
   const slides = photos.map((src, i) =>
-    `<div class="gallery-slide"><img src="${esc(src)}" alt="${esc(item.name)} — photo ${i + 1}" ${i ? 'loading="lazy"' : ''}></div>`);
+    `<div class="gallery-slide"><img class="gallery-bg" src="${esc(src)}" alt="" aria-hidden="true" ${i ? 'loading="lazy"' : ''}><img class="gallery-img" src="${esc(src)}" alt="${esc(item.name)} — photo ${i + 1}" ${i ? 'loading="lazy"' : ''}></div>`);
   slides.push(video
     ? `<div class="gallery-slide is-video"><iframe src="${video}" title="YouTube video — ${esc(item.name)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`
     : `<div class="gallery-slide is-video project-video-soon"><div><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19 15l14 9-14 9z" fill="currentColor"/></svg><p class="soon-title">YouTube video coming soon</p><p class="soon-sub">Stay tuned — or get the full details now on WhatsApp.</p></div></div>`);
