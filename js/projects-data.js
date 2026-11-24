@@ -132,12 +132,22 @@ const PROJECT_LISTINGS = [
     priceRange: "From RM 1,300,000",
     tenure: "",
     completion: "2030",
-    photos: [],
+    photos: [
+      "assets/projects/zenia-1-entrance.jpg",
+      "assets/projects/zenia-2-tower.jpg",
+      "assets/projects/zenia-3-pool-lake.jpg",
+      "assets/projects/zenia-4-balcony.jpg",
+      "assets/projects/zenia-5-villas.jpg"
+    ],
     youtube: "",
     vrTour: "",
     mapLocation: "PJ ParkCity, Petaling Jaya",
     advantages: [
-      "Well-known developer — Desa ParkCity 2.0"
+      "By a well-known developer — part of Desa ParkCity 2.0",
+      "Next to Tropicana Golf & Country Resort",
+      "Surrounded by established, affluent neighbourhoods",
+      "Near IOI Mall Damansara",
+      "Near Subang Airport"
     ],
     featured: true
   }
