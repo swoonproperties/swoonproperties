@@ -47,7 +47,9 @@
 //               with a "View full screen" button (visitors stay on this site).
 //               Leave "" if none
 //   mapLocation place name or address for a Google Map, e.g.
-//               "Merdeka 118, Kuala Lumpur". The map is ONLY shown when the
+//               "Merdeka 118, Kuala Lumpur", or exact coordinates copied from
+//               a Google Maps link, e.g. "3.1394063,101.580424" (the numbers
+//               after !3d and !4d). The map is ONLY shown when the
 //               project has no vrTour — the VR tour always takes its place.
 //               Leave "" for no map.
 //   advantages  list of selling points, each in "quotes" and separated
@@ -152,7 +154,7 @@ const PROJECT_LISTINGS = [
     ],
     youtube: "",
     vrTour: "",
-    mapLocation: "PJ ParkCity, Petaling Jaya",
+    mapLocation: "3.1394063,101.580424",
     advantages: [
       "By a well-known developer — part of Desa ParkCity 2.0",
       "Next to Tropicana Golf & Country Resort",
