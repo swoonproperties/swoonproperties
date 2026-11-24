@@ -150,7 +150,7 @@ nav.links a.active::after{content:"";position:absolute;left:0;right:0;bottom:-2p
 .blueprint-art text{font-family:var(--mono);font-size:9px;fill:#93A396;letter-spacing:0.05em;}
 
 @media (max-width:860px){
-  .hero .wrap{grid-template-columns:1fr;}
+  .hero .wrap{grid-template-columns:minmax(0,1fr);}
   .hero{padding:48px 0 40px;}
 }
 
@@ -478,3 +478,5 @@ html:lang(zh-Hans) h1,html:lang(zh-Hans) h2,html:lang(zh-Hans) h3{font-family:va
 html:lang(zh-Hant) h1,html:lang(zh-Hant) h2,html:lang(zh-Hant) h3{font-family:var(--display),"Songti TC","Noto Serif TC","PMingLiU",serif;}
 /* Mobile menu: header's blur makes it the containing block, so size the panel explicitly */
 @media (max-width:860px){nav.links{bottom:auto;height:calc(100vh - 64px);height:calc(100dvh - 64px);}}
+/* Chinese hero heading: keep "IQI Realty 的 Shirley" on one line on phones */
+@media (max-width:600px){html:lang(zh-Hans) .hero h1,html:lang(zh-Hant) .hero h1{font-size:min(2.6rem,calc((100vw - 60px) / 10.6));}}
