@@ -118,5 +118,27 @@ const PROJECT_LISTINGS = [
       "Within 3km of KL City Centre, Petaling Street, TRX, Pavilion Kuala Lumpur, Lot 10 and LaLaport"
     ],
     featured: true
+  },
+  {
+    id: "zenia-pj-parkcity",
+    name: "Zenia @ PJ ParkCity",
+    tag: "New Project",
+    type: "condo",
+    propertyType: "Residential Condovilla",
+    location: "Damansara, Petaling Jaya",
+    layouts: ["3 – 5 bedrooms"],
+    buildUp: "1,691 – 4,177 sqft",
+    landArea: "",
+    priceRange: "From RM 1,300,000",
+    tenure: "",
+    completion: "2030",
+    photos: [],
+    youtube: "",
+    vrTour: "",
+    mapLocation: "PJ ParkCity, Petaling Jaya",
+    advantages: [
+      "Well-known developer — Desa ParkCity 2.0"
+    ],
+    featured: true
   }
 ];
