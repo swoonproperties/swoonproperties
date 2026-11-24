@@ -152,7 +152,7 @@ const PROJECT_LISTINGS = [
     ],
     youtube: "",
     vrTour: "",
-    mapLocation: "PJ ParkCity, Petaling Jaya",
+    mapLocation: "ParkCity Damansara, Petaling Jaya, Selangor",
     advantages: [
       "By a well-known developer — part of Desa ParkCity 2.0",
       "Next to Tropicana Golf & Country Resort",
