@@ -92,7 +92,18 @@ over stale values in a re-sent list (for example, MABA Suitez's price range is
 though an old list said "RM 1.9mil" and "Pavilion Bukit Jalil"). If a re-sent value
 conflicts with an earlier correction, keep the correction and mention it.
 
-## 5. Check before you ask to publish
+## 5. Chinese translations
+
+The site has English / 简体中文 / 繁體中文 (switch in the header). Visible text is
+translated from `i18n/zh-hans.json` (English text → Simplified Chinese). For each
+new project, add Simplified Chinese for its property type, location, layouts,
+highlights, build-up/price wording that is not just numbers (e.g. "From RM …" →
+"RM … 起"), and any other new English text. Keep project names in English. Then
+run `pip install opencc-python-reimplemented && python3 tools/build_i18n.py` to
+regenerate `js/i18n-zh.js` (Traditional Chinese is generated automatically) and
+bump `js/i18n-zh.js?v=` in every HTML file.
+
+## 6. Check before you ask to publish
 
 - Remember things the owner must not claim: no "property specialist", "agent",
   "negotiator" or REN wording (REN licence pending); no promises such as "I'll keep

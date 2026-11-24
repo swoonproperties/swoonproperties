@@ -150,7 +150,7 @@ nav.links a.active::after{content:"";position:absolute;left:0;right:0;bottom:-2p
 .blueprint-art text{font-family:var(--mono);font-size:9px;fill:#93A396;letter-spacing:0.05em;}
 
 @media (max-width:860px){
-  .hero .wrap{grid-template-columns:1fr;}
+  .hero .wrap{grid-template-columns:minmax(0,1fr);}
   .hero{padding:48px 0 40px;}
 }
 
@@ -459,3 +459,24 @@ button.vr-link{background:none;border:0;border-bottom:1.5px solid var(--brass);p
 :root{--tomato:#DC4A33;--tomato-dark:#C23E29;}
 .btn.btn-cta{background:var(--tomato);border-color:var(--tomato);color:#fff;}
 .btn.btn-cta:hover{background:var(--tomato-dark);border-color:var(--tomato-dark);color:#fff;}
+
+/* Language switcher */
+.lang-switch{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px;background:var(--white);}
+.lang-switch button{border:0;background:none;padding:5px 9px;border-radius:999px;font-family:var(--body);font-size:.78rem;font-weight:600;color:var(--text-soft);cursor:pointer;line-height:1;}
+.lang-switch button:hover{color:var(--ink);}
+.lang-switch button.is-active{background:var(--forest);color:#fff;}
+.lang-switch.in-menu{display:none;}
+@media (max-width:860px){
+  .lang-switch.in-header{display:none;}
+  .lang-switch.in-menu{display:inline-flex;align-self:center;margin-top:8px;}
+  .lang-switch.in-menu button{font-size:.95rem;padding:8px 16px;}
+}
+/* Chinese text */
+html:lang(zh-Hans) body{font-family:var(--body),"PingFang SC","Microsoft YaHei","Noto Sans SC","Hiragino Sans GB",sans-serif;}
+html:lang(zh-Hant) body{font-family:var(--body),"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;}
+html:lang(zh-Hans) h1,html:lang(zh-Hans) h2,html:lang(zh-Hans) h3{font-family:var(--display),"Songti SC","Noto Serif SC","SimSun",serif;}
+html:lang(zh-Hant) h1,html:lang(zh-Hant) h2,html:lang(zh-Hant) h3{font-family:var(--display),"Songti TC","Noto Serif TC","PMingLiU",serif;}
+/* Mobile menu: header's blur makes it the containing block, so size the panel explicitly */
+@media (max-width:860px){nav.links{bottom:auto;height:calc(100vh - 64px);height:calc(100dvh - 64px);}}
+/* Chinese hero heading: keep "IQI Realty 的 Shirley" on one line on phones */
+@media (max-width:600px){html:lang(zh-Hans) .hero h1,html:lang(zh-Hant) .hero h1{font-size:min(2.6rem,calc((100vw - 60px) / 10.6));}}
