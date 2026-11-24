@@ -118,5 +118,48 @@ const PROJECT_LISTINGS = [
       "Within 3km of KL City Centre, Petaling Street, TRX, Pavilion Kuala Lumpur, Lot 10 and LaLaport"
     ],
     featured: true
+  },
+  {
+    id: "zenia-pj-parkcity",
+    name: "Zenia @ PJ ParkCity",
+    tag: "New Project",
+    type: "condo",
+    propertyType: "Residential Condovilla",
+    location: "Damansara, Petaling Jaya",
+    layouts: ["3 – 5 bedrooms"],
+    buildUp: "1,691 – 4,177 sqft",
+    landArea: "",
+    priceRange: "From RM 1,300,000",
+    tenure: "",
+    completion: "2030",
+    photos: [
+      "assets/projects/zenia-1-entrance.jpg",
+      "assets/projects/zenia-12-parkcity-lake.jpg",
+      "assets/projects/zenia-2-tower.jpg",
+      "assets/projects/zenia-3-pool-lake.jpg",
+      "assets/projects/zenia-13-villa-pool.jpg",
+      "assets/projects/zenia-5-villas.jpg",
+      "assets/projects/zenia-6-dining.jpg",
+      "assets/projects/zenia-10-kitchen-courtyard.jpg",
+      "assets/projects/zenia-4-balcony.jpg",
+      "assets/projects/zenia-8-villa-garden.jpg",
+      "assets/projects/zenia-9-tree-lined-walk.jpg",
+      "assets/projects/zenia-7-night-garden.jpg",
+      "assets/projects/zenia-14-lounge-library.jpg",
+      "assets/projects/zenia-15-banquet-hall.jpg",
+      "assets/projects/zenia-16-billiards-room.jpg",
+      "assets/projects/zenia-11-pilates-studio.jpg"
+    ],
+    youtube: "",
+    vrTour: "",
+    mapLocation: "PJ ParkCity, Petaling Jaya",
+    advantages: [
+      "By a well-known developer — part of Desa ParkCity 2.0",
+      "Next to Tropicana Golf & Country Resort",
+      "Surrounded by established, affluent neighbourhoods",
+      "Near IOI Mall Damansara",
+      "Near Subang Airport"
+    ],
+    featured: true
   }
 ];
