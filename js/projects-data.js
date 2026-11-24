@@ -140,7 +140,10 @@ const PROJECT_LISTINGS = [
       "assets/projects/zenia-5-villas.jpg",
       "assets/projects/zenia-8-villa-garden.jpg",
       "assets/projects/zenia-6-dining.jpg",
-      "assets/projects/zenia-7-night-garden.jpg"
+      "assets/projects/zenia-7-night-garden.jpg",
+      "assets/projects/zenia-9-tree-lined-walk.jpg",
+      "assets/projects/zenia-10-kitchen-courtyard.jpg",
+      "assets/projects/zenia-11-pilates-studio.jpg"
     ],
     youtube: "",
     vrTour: "",
