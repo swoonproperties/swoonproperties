@@ -159,7 +159,8 @@ nav.links a.active::after{content:"";position:absolute;left:0;right:0;bottom:-2p
    ========================= */
 section{padding:64px 0;}
 section.tight{padding:44px 0;}
-.section-head{max-width:640px;margin-bottom:40px;}
+.section-head{max-width:none;margin-bottom:40px;}
+.section-head .lede{max-width:none;margin-top:10px;}
 .section-head h2{margin-top:8px;}
 
 .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
@@ -508,3 +509,7 @@ html:lang(zh-Hans),html:lang(zh-Hant){font-size:108%;}
 :is(html:lang(zh-Hans),html:lang(zh-Hant)) h1{font-size:clamp(2.2rem,4.6vw,3.7rem);}
 :is(html:lang(zh-Hans),html:lang(zh-Hant)) :is(.brand small,.eyebrow,.dim-divider .label,.filter-row button,.listing-tag,.badge,.field label,.calc-result .l,.legal .updated,.gate-choice legend,.listing-type,.project-back,.project-facts dt,.thumb-label,.listing-facts dt,.form-note,.foot-bottom span,.card .num){font-family:var(--body),"PingFang SC","PingFang TC","Microsoft YaHei","Microsoft JhengHei",sans-serif;font-size:.76rem;letter-spacing:.08em;}
 :is(html:lang(zh-Hans),html:lang(zh-Hant)) .brand small{font-size:.64rem;letter-spacing:.2em;margin-top:3px;}
+/* Chinese menu: shorter words, so space the links wider to fill the bar like the English one */
+@media (min-width:861px){:is(html:lang(zh-Hans),html:lang(zh-Hant)) nav.links{gap:clamp(28px,3.4vw,52px);}}
+@media (min-width:861px) and (max-width:1100px){nav.links{gap:18px;}nav.links a{font-size:.88rem;}.nav-row{gap:16px;}}
+@media (min-width:861px) and (max-width:920px){nav.links{gap:14px;}.nav-row{padding-left:20px;padding-right:20px;}}
