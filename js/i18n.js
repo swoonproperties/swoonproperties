@@ -90,10 +90,13 @@
     document.documentElement.lang = lang === 'en' ? 'en' : lang;
     walk(document.body);
     doTitle();
-    document.querySelectorAll('.lang-switch button').forEach(function (b) {
+    var cur = LANGS.filter(function (l) { return l.code === lang; })[0] || LANGS[0];
+    document.querySelectorAll('.lang-current').forEach(function (el) { el.textContent = cur.name; });
+    document.querySelectorAll('.lang-btn').forEach(function (b) { b.setAttribute('aria-label', 'Language: ' + cur.name); });
+    document.querySelectorAll('.lang-menu button').forEach(function (b) {
       var on = b.dataset.lang === lang;
       b.classList.toggle('is-active', on);
-      b.setAttribute('aria-pressed', on);
+      b.setAttribute('aria-selected', on);
     });
   }
 
@@ -105,22 +108,42 @@
     apply();
   }
 
+  var GLOBE = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5S14.6 18.7 12 21.5M12 2.5C9.4 5.3 8.1 8.5 8.1 12s1.3 6.7 3.9 9.5M4.3 6.8h15.4M4.3 17.2h15.4"/></svg>';
+  var CHEV = '<svg class="lang-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+
   function switcher(extra) {
     var box = document.createElement('div');
     box.className = 'lang-switch ' + extra;
-    box.setAttribute('role', 'group');
-    box.setAttribute('aria-label', 'Language');
     box.setAttribute('data-i18n-skip', '');
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'lang-btn';
+    btn.setAttribute('aria-haspopup', 'listbox');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.innerHTML = GLOBE + '<span class="lang-current"></span>' + CHEV;
+    var list = document.createElement('ul');
+    list.className = 'lang-menu';
+    list.setAttribute('role', 'listbox');
+    list.hidden = true;
     LANGS.forEach(function (l) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.dataset.lang = l.code;
-      b.textContent = l.label;
-      b.title = l.name;
-      b.setAttribute('lang', l.code);
-      b.addEventListener('click', function () { setLang(l.code); });
-      box.appendChild(b);
+      var li = document.createElement('li');
+      var opt = document.createElement('button');
+      opt.type = 'button';
+      opt.dataset.lang = l.code;
+      opt.setAttribute('role', 'option');
+      opt.setAttribute('lang', l.code);
+      opt.textContent = l.name;
+      opt.addEventListener('click', function () { close(); setLang(l.code); btn.focus(); });
+      li.appendChild(opt);
+      list.appendChild(li);
     });
+    function open() { list.hidden = false; btn.setAttribute('aria-expanded', 'true'); box.classList.add('is-open'); }
+    function close() { list.hidden = true; btn.setAttribute('aria-expanded', 'false'); box.classList.remove('is-open'); }
+    btn.addEventListener('click', function (e) { e.stopPropagation(); list.hidden ? open() : close(); });
+    document.addEventListener('click', function (e) { if (!box.contains(e.target)) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    box.appendChild(btn);
+    box.appendChild(list);
     return box;
   }
 
