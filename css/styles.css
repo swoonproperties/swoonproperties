@@ -502,3 +502,9 @@ html:lang(zh-Hant) h1,html:lang(zh-Hant) h2,html:lang(zh-Hant) h3{font-family:va
   .nav-cta{gap:6px;}
   .nav-cta .btn{padding:9px 10px;font-size:.76rem;}
 }
+
+/* Chinese: CJK characters look smaller than Latin at the same size, so size them up a little */
+html:lang(zh-Hans),html:lang(zh-Hant){font-size:108%;}
+:is(html:lang(zh-Hans),html:lang(zh-Hant)) h1{font-size:clamp(2.2rem,4.6vw,3.7rem);}
+:is(html:lang(zh-Hans),html:lang(zh-Hant)) :is(.brand small,.eyebrow,.dim-divider .label,.filter-row button,.listing-tag,.badge,.field label,.calc-result .l,.legal .updated,.gate-choice legend,.listing-type,.project-back,.project-facts dt,.thumb-label,.listing-facts dt,.form-note,.foot-bottom span,.card .num){font-family:var(--body),"PingFang SC","PingFang TC","Microsoft YaHei","Microsoft JhengHei",sans-serif;font-size:.76rem;letter-spacing:.08em;}
+:is(html:lang(zh-Hans),html:lang(zh-Hant)) .brand small{font-size:.64rem;letter-spacing:.2em;margin-top:3px;}
