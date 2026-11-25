@@ -161,7 +161,7 @@ const PROJECT_LISTINGS = [
     vrTour: "",
     mapLocation: "3.1394063,101.580424",
     advantages: [
-      "By a well-known developer — part of Desa ParkCity 2.0",
+      "By a well-known developer — Desa ParkCity 2.0",
       "Next to Tropicana Golf & Country Resort",
       "Surrounded by established, affluent neighbourhoods",
       "Near IOI Mall Damansara",
