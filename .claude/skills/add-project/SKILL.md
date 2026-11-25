@@ -52,6 +52,7 @@ Expected completion:
 | Land area | `landArea` | `""` for condos or "N/A". |
 | Layouts | `layouts` | One string per layout, tidy casing: "Type B: 1+1 bed, 1 bath", "Type C: 1 room, 2 baths (dual key)". |
 | Advantages | `advantages` | One string per point. Fix spelling ("across", "precinct"). Put the strongest point first. Say "KL City Centre", not "KLCC". |
+| Video file (MP4 sent by owner) | `videoFile`, `videoPoster` | Compress with `ffmpeg -i in.mp4 -vf scale=720:-2 -c:v libx264 -preset slow -crf 26 -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 96k assets/projects/<id>-video.mp4` (aim for ~5 MB), and grab a poster frame: `ffmpeg -ss 3 -i <video> -frames:v 1 -q:v 4 assets/projects/<id>-video-poster.jpg`. It replaces the "coming soon" slide. |
 | YouTube link | `youtube` | Any normal YouTube link, or `""`. |
 | VR link | `vrTour` | Full https link, or `""`. |
 | Map location | `mapLocation` | Place name or address for Google Maps, or `""`. |

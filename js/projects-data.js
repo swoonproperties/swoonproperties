@@ -37,6 +37,9 @@
 //               list them here, e.g.
 //               ["assets/projects/rawang-1.jpg", "assets/projects/rawang-2.jpg"]
 //               Leave [] if you have no pictures yet.
+//   videoFile   a video uploaded to the website (MP4 in assets/projects/),
+//               shown in the slider after the photos. Optional videoPoster
+//               is the still picture shown before it plays.
 //   youtube     the YouTube video link — the last slide of the slider.
 //               Leave "" if none (the page then shows "YouTube video coming
 //               soon"). With no photos, the video's cover picture is used on
@@ -152,6 +155,8 @@ const PROJECT_LISTINGS = [
       "assets/projects/zenia-16-billiards-room.jpg",
       "assets/projects/zenia-11-pilates-studio.jpg"
     ],
+    videoFile: "assets/projects/zenia-video.mp4",
+    videoPoster: "assets/projects/zenia-video-poster.jpg",
     youtube: "",
     vrTour: "",
     mapLocation: "3.1394063,101.580424",
