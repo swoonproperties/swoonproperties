@@ -96,9 +96,9 @@ header.site{
   border-bottom:1px solid var(--line);
 }
 .nav-row{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;max-width:var(--max);margin:0 auto;}
-.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:1.25rem;color:var(--ink);}
-.brand .mark{width:30px;height:30px;flex:none;}
-.brand small{display:block;font-family:var(--mono);font-size:0.6rem;letter-spacing:0.12em;color:var(--brass);text-transform:uppercase;margin-top:1px;}
+.brand{display:flex;align-items:center;gap:6px;font-family:var(--display);font-size:1.25rem;line-height:1.15;color:var(--ink);}
+.brand .mark{width:34px;height:42px;flex:none;}
+.brand small{display:block;font-family:var(--mono);font-size:0.6rem;letter-spacing:0.12em;color:var(--brass);text-transform:uppercase;margin-top:4px;line-height:1;}
 nav.links{display:flex;gap:28px;align-items:center;}
 nav.links a{font-size:0.92rem;color:var(--text);position:relative;padding:4px 0;}
 nav.links a.active,nav.links a:hover{color:var(--forest);}
@@ -460,16 +460,24 @@ button.vr-link{background:none;border:0;border-bottom:1.5px solid var(--brass);p
 .btn.btn-cta{background:var(--tomato);border-color:var(--tomato);color:#fff;}
 .btn.btn-cta:hover{background:var(--tomato-dark);border-color:var(--tomato-dark);color:#fff;}
 
-/* Language switcher */
-.lang-switch{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px;background:var(--white);}
-.lang-switch button{border:0;background:none;padding:5px 9px;border-radius:999px;font-family:var(--body);font-size:.78rem;font-weight:600;color:var(--text-soft);cursor:pointer;line-height:1;}
-.lang-switch button:hover{color:var(--ink);}
-.lang-switch button.is-active{background:var(--forest);color:#fff;}
+/* Language switcher: globe pill with dropdown */
+.lang-switch{position:relative;}
+.lang-btn{display:inline-flex;align-items:center;gap:8px;padding:7px 12px 7px 9px;border:1.5px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);font-family:var(--body);font-size:.9rem;font-weight:600;line-height:1;cursor:pointer;white-space:nowrap;transition:background .2s;}
+.lang-btn:hover{background:rgba(36,48,40,.06);}
+.lang-chev{transition:transform .2s;}
+.lang-switch.is-open .lang-chev{transform:rotate(90deg);}
+.lang-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:100%;list-style:none;margin:0;padding:6px;background:var(--white);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(36,48,40,.15);z-index:60;}
+.lang-menu[hidden]{display:none;}
+.lang-menu button{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 12px;border-radius:8px;font-family:var(--body);font-size:.92rem;color:var(--ink);cursor:pointer;white-space:nowrap;}
+.lang-menu button:hover{background:#E6EDE6;}
+.lang-menu button.is-active{color:var(--forest);font-weight:700;}
+.lang-menu button.is-active::after{content:"✓";float:right;margin-left:14px;}
 .lang-switch.in-menu{display:none;}
 @media (max-width:860px){
   .lang-switch.in-header{display:none;}
-  .lang-switch.in-menu{display:inline-flex;align-self:center;margin-top:8px;}
-  .lang-switch.in-menu button{font-size:.95rem;padding:8px 16px;}
+  .lang-switch.in-menu{display:inline-block;align-self:center;margin-top:8px;}
+  .lang-switch.in-menu .lang-btn{font-size:1rem;padding:9px 16px 9px 12px;}
+  .lang-switch.in-menu .lang-menu{left:50%;right:auto;transform:translateX(-50%);}
 }
 /* Chinese text */
 html:lang(zh-Hans) body{font-family:var(--body),"PingFang SC","Microsoft YaHei","Noto Sans SC","Hiragino Sans GB",sans-serif;}
@@ -480,3 +488,17 @@ html:lang(zh-Hant) h1,html:lang(zh-Hant) h2,html:lang(zh-Hant) h3{font-family:va
 @media (max-width:860px){nav.links{bottom:auto;height:calc(100vh - 64px);height:calc(100dvh - 64px);}}
 /* Chinese hero heading: keep "IQI Realty 的 Shirley" on one line on phones */
 @media (max-width:600px){html:lang(zh-Hans) .hero h1,html:lang(zh-Hant) .hero h1{font-size:min(2.6rem,calc((100vw - 60px) / 10.6));}}
+/* Logo: keep the name on one line; compact header on phones */
+.brand span{white-space:nowrap;}
+@media (max-width:480px){
+  .brand{font-size:1.05rem;gap:5px;}
+  .brand .mark{width:28px;height:35px;}
+  .nav-cta .btn{padding:10px 14px;font-size:.82rem;white-space:nowrap;}
+}
+@media (max-width:370px){
+  .nav-row{padding-left:16px;padding-right:16px;gap:8px;}
+  .brand{font-size:.95rem;gap:4px;}
+  .brand .mark{width:24px;height:30px;}
+  .nav-cta{gap:6px;}
+  .nav-cta .btn{padding:9px 10px;font-size:.76rem;}
+}
