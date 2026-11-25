@@ -96,9 +96,9 @@ header.site{
   border-bottom:1px solid var(--line);
 }
 .nav-row{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;max-width:var(--max);margin:0 auto;}
-.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:1.25rem;color:var(--ink);}
-.brand .mark{width:30px;height:30px;flex:none;}
-.brand small{display:block;font-family:var(--mono);font-size:0.6rem;letter-spacing:0.12em;color:var(--brass);text-transform:uppercase;margin-top:1px;}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:1.25rem;line-height:1.15;color:var(--ink);}
+.brand .mark{width:34px;height:42px;flex:none;}
+.brand small{display:block;font-family:var(--mono);font-size:0.6rem;letter-spacing:0.12em;color:var(--brass);text-transform:uppercase;margin-top:4px;line-height:1;}
 nav.links{display:flex;gap:28px;align-items:center;}
 nav.links a{font-size:0.92rem;color:var(--text);position:relative;padding:4px 0;}
 nav.links a.active,nav.links a:hover{color:var(--forest);}
@@ -480,3 +480,17 @@ html:lang(zh-Hant) h1,html:lang(zh-Hant) h2,html:lang(zh-Hant) h3{font-family:va
 @media (max-width:860px){nav.links{bottom:auto;height:calc(100vh - 64px);height:calc(100dvh - 64px);}}
 /* Chinese hero heading: keep "IQI Realty 的 Shirley" on one line on phones */
 @media (max-width:600px){html:lang(zh-Hans) .hero h1,html:lang(zh-Hant) .hero h1{font-size:min(2.6rem,calc((100vw - 60px) / 10.6));}}
+/* Logo: keep the name on one line; compact header on phones */
+.brand span{white-space:nowrap;}
+@media (max-width:480px){
+  .brand{font-size:1.05rem;gap:8px;}
+  .brand .mark{width:28px;height:35px;}
+  .nav-cta .btn{padding:10px 14px;font-size:.82rem;white-space:nowrap;}
+}
+@media (max-width:370px){
+  .nav-row{padding-left:16px;padding-right:16px;gap:8px;}
+  .brand{font-size:.95rem;gap:6px;}
+  .brand .mark{width:24px;height:30px;}
+  .nav-cta{gap:6px;}
+  .nav-cta .btn{padding:9px 10px;font-size:.76rem;}
+}
