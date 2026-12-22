@@ -26,10 +26,10 @@ Sb=bounds(fr,'S'); SSC=(xh*1.75)/Sb[3]
 Spath,w=glyph(fr,'S',x,base,SSC); x+=w-xh*0.14
 p,w=glyph(fr,'w',x,base); ops.append(('w',p)); x+=w
 # o1: raised, overlapping w
-R1=xh*0.52; c1=(x-R1*0.30+R1, base-xh*0.80)
+R1=xh*0.40; c1=(x-R1*0.20+R1, base-xh*0.70)
 ops.append(('cut',c1,R1+gap)); ops.append(('disc',c1,R1)); ops.append(('cut',c1,R1*0.24))
 # o2: on baseline, overlapping o1
-R2=xh*0.60; c2=(c1[0]+R1+R2-R1*0.42, base-R2)
+R2=xh*0.47; c2=(c1[0]+R1+R2-R1*0.42, base-R2)
 # n after o2
 nx=c2[0]+R2-28
 p,wn=glyph(fr,'n',nx,base); ops.append(('w',p))
