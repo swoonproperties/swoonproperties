@@ -229,11 +229,29 @@ function renderListingGrids() {
       </a>`;
   }
 
+  // Homepage: compact "Featured Projects" cards
+  function homeCardHtml(item) {
+    const yt = youtubeEmbed(item.youtube).split('/embed/')[1];
+    const cover = (item.photos || [])[0] || item.videoPoster || (yt ? `https://i.ytimg.com/vi/${yt}/hqdefault.jpg` : '');
+    return `
+      <a class="home-card" href="project.html?id=${encodeURIComponent(item.id)}">
+        <div class="home-card-img"${cover ? ` style="background-image:url('${esc(cover)}')"` : ''}><span class="listing-tag">${esc(item.tag)}</span></div>
+        <div class="home-card-body">
+          <div>
+            <h3>${esc(item.name)}</h3>
+            <p>${esc(item.location)}</p>
+          </div>
+          <span class="home-card-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </a>`;
+  }
   const homeGrid = document.getElementById('home-listings-grid');
   if (homeGrid) {
-    const featured = PROJECT_LISTINGS.filter(item => item.featured).slice(0, 3);
-    homeGrid.innerHTML = featured.map(cardHtml).join('');
+    const featured = PROJECT_LISTINGS.filter(item => item.featured).slice(0, 4);
+    homeGrid.innerHTML = featured.map(homeCardHtml).join('');
   }
+  const statProjects = document.getElementById('stat-projects');
+  if (statProjects) statProjects.textContent = PROJECT_LISTINGS.length;
 
   const projectGrid = document.getElementById('project-listings-grid');
   if (projectGrid) {
