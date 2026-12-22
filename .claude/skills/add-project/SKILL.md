@@ -65,6 +65,8 @@ Expected completion:
   Google Map only appears when there is no VR link.
 - The VR tour is embedded on the page with a "View full screen" button; there is
   no link that sends visitors to the developer's website.
+- The slider shows the video first (uploaded MP4, then YouTube) and starts it
+  muted on page load; photos follow. With no video, a "coming soon" slide is last.
 - No YouTube link → the slider ends with a "YouTube video coming soon" slide.
 - Project cards on the New Project page show only Price range and Expected
   completion (each hidden if empty).

@@ -37,28 +37,36 @@ function youtubeEmbed(url) {
 // Builds the picture + video slider for a project page. Photos come first,
 // then the YouTube video (or a "coming soon" slide if there's no video yet).
 function galleryHtml(item, video) {
+  // Order: video first (uploaded MP4, then YouTube), then photos.
+  // Videos start playing muted when the page opens (browsers only allow
+  // muted autoplay); visitors tap the speaker icon for sound.
   const photos = (item.photos || []).filter(Boolean);
-  const slides = photos.map((src, i) =>
-    `<div class="gallery-slide"><img class="gallery-bg" src="${esc(src)}" alt="" aria-hidden="true" ${i ? 'loading="lazy"' : ''}><img class="gallery-img" src="${esc(src)}" alt="${esc(item.name)} — photo ${i + 1}" ${i ? 'loading="lazy"' : ''}></div>`);
-  const thumbs = photos.map((src, i) =>
-    `<button type="button" class="gallery-dot gallery-thumb${i ? '' : ' is-active'}" aria-label="Photo ${i + 1}"><img src="${esc(src)}" alt="" loading="lazy"></button>`);
+  const slides = [], thumbs = [];
   const vthumb = (bg, label) =>
     `<button type="button" class="gallery-dot gallery-thumb is-video-thumb" aria-label="Video"${bg ? ` style="background-image:url('${esc(bg)}')"` : ''}><span class="thumb-play" aria-hidden="true">▶</span><span class="thumb-label">${label}</span></button>`;
   const file = item.videoFile || '';
   const poster = item.videoPoster || '';
   if (file) {
-    slides.push(`<div class="gallery-slide is-video is-file">${poster ? `<img class="gallery-bg" src="${esc(poster)}" alt="" aria-hidden="true" loading="lazy">` : ''}<video class="gallery-video" src="${esc(file)}"${poster ? ` poster="${esc(poster)}"` : ''} controls playsinline preload="none" title="Video — ${esc(item.name)}"></video></div>`);
+    slides.push(`<div class="gallery-slide is-video is-file">${poster ? `<img class="gallery-bg" src="${esc(poster)}" alt="" aria-hidden="true">` : ''}<video class="gallery-video" src="${esc(file)}"${poster ? ` poster="${esc(poster)}"` : ''} controls playsinline muted ${slides.length ? 'preload="none"' : 'autoplay preload="auto"'} title="Video — ${esc(item.name)}"></video></div>`);
     thumbs.push(vthumb(poster, 'Video'));
   }
   const ytId = video ? video.split('/embed/')[1] : '';
   if (video) {
-    slides.push(`<div class="gallery-slide is-video"><iframe src="${video}" title="YouTube video — ${esc(item.name)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`);
+    const first = !slides.length;
+    const src = video + '?enablejsapi=1&playsinline=1&rel=0' + (first ? '&autoplay=1&mute=1' : '');
+    slides.push(`<div class="gallery-slide is-video"><iframe class="gallery-yt" src="${src}" title="YouTube video — ${esc(item.name)}"${first ? '' : ' loading="lazy"'} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`);
     thumbs.push(vthumb(`https://i.ytimg.com/vi/${ytId}/mqdefault.jpg`, file ? 'YouTube' : 'Video'));
   }
+  photos.forEach((src, i) => {
+    const lazy = (i || slides.length) ? 'loading="lazy"' : '';
+    slides.push(`<div class="gallery-slide"><img class="gallery-bg" src="${esc(src)}" alt="" aria-hidden="true" ${lazy}><img class="gallery-img" src="${esc(src)}" alt="${esc(item.name)} — photo ${i + 1}" ${lazy}></div>`);
+    thumbs.push(`<button type="button" class="gallery-dot gallery-thumb" aria-label="Photo ${i + 1}"><img src="${esc(src)}" alt="" loading="lazy"></button>`);
+  });
   if (!file && !video) {
     slides.push(`<div class="gallery-slide is-video project-video-soon"><div><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19 15l14 9-14 9z" fill="currentColor"/></svg><p class="soon-title">YouTube video coming soon</p><p class="soon-sub">Stay tuned — or get the full details now on WhatsApp.</p></div></div>`);
     thumbs.push(vthumb('', 'Soon'));
   }
+  if (thumbs[0]) thumbs[0] = thumbs[0].replace('gallery-thumb', 'gallery-thumb is-active');
   const many = slides.length > 1;
   return `
     <div class="gallery" aria-roledescription="carousel" aria-label="${esc(item.name)} photos and video">
@@ -92,12 +100,17 @@ function initGallery() {
     const strip = g.querySelector('.gallery-thumbs');
     if (strip && dots[i]) strip.scrollTo({ left: dots[i].offsetLeft - strip.clientWidth / 2 + dots[i].clientWidth / 2, behavior: 'smooth' });
     slides.forEach((s, j) => s.setAttribute('aria-hidden', j !== i));
-    g.querySelectorAll('video').forEach((v, k) => { if (!slides[i].contains(v)) v.pause(); });
-    if (i === last) stop();
+    g.querySelectorAll('video').forEach(v => { if (!slides[i].contains(v)) v.pause(); });
+    g.querySelectorAll('.gallery-yt').forEach(f => {
+      if (!slides[i].contains(f) && f.contentWindow) f.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
+    });
+    if (isVideo(i)) stop();
   }
+  // Never auto-slide away from a video slide
+  function isVideo(n) { return slides[n] && slides[n].classList.contains('is-video') && !slides[n].classList.contains('project-video-soon'); }
   function start() {
     stop();
-    if (userStopped || reduce || i === last) return;
+    if (userStopped || reduce || isVideo(i) || (i === last && !isVideo(0))) return;
     timer = setInterval(() => go(i + 1), 5000);
   }
   function stop() { if (timer) { clearInterval(timer); timer = null; } }
@@ -123,7 +136,11 @@ function initGallery() {
     if (e.key === 'ArrowRight') manual(i + 1);
   });
 
-  g.querySelectorAll('video').forEach(v => v.addEventListener('play', () => { userStopped = true; stop(); }));
+  // When the uploaded video finishes, move on to the photos and auto-slide them
+  g.querySelectorAll('video').forEach(v => {
+    v.addEventListener('play', stop);
+    v.addEventListener('ended', () => { if (!userStopped && isVideo(i)) { go(i + 1); start(); } });
+  });
   go(0);
   start();
 }
@@ -229,11 +246,29 @@ function renderListingGrids() {
       </a>`;
   }
 
+  // Homepage: compact "Featured Projects" cards
+  function homeCardHtml(item) {
+    const yt = youtubeEmbed(item.youtube).split('/embed/')[1];
+    const cover = (item.photos || [])[0] || item.videoPoster || (yt ? `https://i.ytimg.com/vi/${yt}/hqdefault.jpg` : '');
+    return `
+      <a class="home-card" href="project.html?id=${encodeURIComponent(item.id)}">
+        <div class="home-card-img"${cover ? ` style="background-image:url('${esc(cover)}')"` : ''}><span class="listing-tag">${esc(item.tag)}</span></div>
+        <div class="home-card-body">
+          <div>
+            <h3>${esc(item.name)}</h3>
+            <p>${esc(item.location)}</p>
+          </div>
+          <span class="home-card-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </a>`;
+  }
   const homeGrid = document.getElementById('home-listings-grid');
   if (homeGrid) {
-    const featured = PROJECT_LISTINGS.filter(item => item.featured).slice(0, 3);
-    homeGrid.innerHTML = featured.map(cardHtml).join('');
+    const featured = PROJECT_LISTINGS.filter(item => item.featured).slice(0, 4);
+    homeGrid.innerHTML = featured.map(homeCardHtml).join('');
   }
+  const statProjects = document.getElementById('stat-projects');
+  if (statProjects) statProjects.textContent = PROJECT_LISTINGS.length;
 
   const projectGrid = document.getElementById('project-listings-grid');
   if (projectGrid) {

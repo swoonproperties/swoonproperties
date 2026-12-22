@@ -277,7 +277,19 @@ window.I18N = {
   "yrs": "年",
   "Photo": "图片",
   "photo": "图片",
-  "By a well-known developer — Desa ParkCity 2.0": "知名发展商打造——Desa ParkCity 2.0"
+  "By a well-known developer — Desa ParkCity 2.0": "知名发展商打造——Desa ParkCity 2.0",
+  "Explore Services": "查看服务",
+  "Featured Projects": "精选项目",
+  "View All Projects": "查看所有项目",
+  "New Projects Listed": "在售新项目",
+  "Free": "免费",
+  "Loan Eligibility Check": "贷款资格评估",
+  "Dedicated Contact": "专属联系人",
+  "More About Me": "更多关于我",
+  "Let's Talk": "聊聊吧",
+  "Have a home in mind?": "心中已有理想的家？",
+  "Find your": "找到您的",
+  "dream home": "理想家园"
 },
   'zh-Hant': {
   "Real Estate": "房地產",
@@ -556,6 +568,18 @@ window.I18N = {
   "yrs": "年",
   "Photo": "圖片",
   "photo": "圖片",
-  "By a well-known developer — Desa ParkCity 2.0": "知名發展商打造——Desa ParkCity 2.0"
+  "By a well-known developer — Desa ParkCity 2.0": "知名發展商打造——Desa ParkCity 2.0",
+  "Explore Services": "查看服務",
+  "Featured Projects": "精選項目",
+  "View All Projects": "查看所有項目",
+  "New Projects Listed": "在售新項目",
+  "Free": "免費",
+  "Loan Eligibility Check": "貸款資格評估",
+  "Dedicated Contact": "專屬聯繫人",
+  "More About Me": "更多關於我",
+  "Let's Talk": "聊聊吧",
+  "Have a home in mind?": "心中已有理想的家？",
+  "Find your": "找到您的",
+  "dream home": "理想家園"
 }
 };
