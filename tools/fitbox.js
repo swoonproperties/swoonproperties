@@ -1,4 +1,4 @@
-// Used by tools/make_logo.py output: set a tight viewBox on an SVG file using the browser's real geometry
+// Sets a tight viewBox on a logo SVG (e.g. output of tools/make_house_logo.py) using the browser's real geometry
 const {chromium}=require('playwright');const fs=require('fs');
 (async()=>{const f=process.argv[2];const b=await chromium.launch();const p=await b.newPage();
 await p.setContent(fs.readFileSync(f,'utf8'));
