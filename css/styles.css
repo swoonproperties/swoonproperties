@@ -539,7 +539,7 @@ section{padding:84px 0;}
 /* header */
 header.site{background:rgba(255,255,255,.94);border-bottom:1px solid var(--line);}
 .brand{gap:0;}
-.brand-logo{height:50px;width:auto;display:block;}
+.brand-logo{height:34px;width:auto;display:block;}
 nav.links a{font-weight:500;color:var(--text);}
 nav.links a.active,nav.links a:hover{color:var(--forest);}
 nav.links a.active::after{background:var(--forest);height:2px;border-radius:2px;bottom:-6px;left:20%;right:20%;}
@@ -681,14 +681,14 @@ footer{background:#fff;color:var(--text-soft);border-top:1px solid var(--line);}
 footer h4{color:var(--ink);}
 footer a{color:var(--text-soft);}
 footer a:hover{color:var(--forest);}
-footer .foot-brand img{height:42px;width:auto;}
+footer .foot-brand img{height:30px;width:auto;}
 .foot-disclaimer{font-size:.74rem;color:#8A8A90;max-width:760px;line-height:1.6;}
 .foot-disclaimer strong{color:var(--text);}
 .foot-bottom{color:#8A8A90;font-family:var(--body);}
 
 /* phones */
-@media (max-width:480px){.brand-logo{height:36px;}}
-@media (max-width:370px){.brand-logo{height:30px;}}
+@media (max-width:480px){.brand-logo{height:26px;}}
+@media (max-width:370px){.brand-logo{height:22px;}}
 :is(html:lang(zh-Hans),html:lang(zh-Hant)) .hero-script{font-family:"Kaiti SC","STKaiti","KaiTi","Kaiti TC",cursive;font-size:1.7rem;top:30px;right:0;}
 :is(html:lang(zh-Hans),html:lang(zh-Hant)) .hero-home h1{font-size:clamp(2.1rem,4.2vw,3.3rem);}
 @media (max-width:520px){.hero-home .hero-cta .btn{padding:12px 20px;}}
